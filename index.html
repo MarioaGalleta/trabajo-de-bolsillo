@@ -1,0 +1,3097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Trabajo de Bolsillo · MARIOA GALLETA — Fotógrafo & Filmmaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0E0E0F;
+      --bg-card: #18181B;
+      --bg-elevated: #222226;
+      --bg-input: #141417;
+      --border-subtle: #2A2A2F;
+      --border-strong: #3A3A42;
+      --text-primary: #F3EFEA;
+      --text-secondary: #A6A096;
+      --text-muted: #706B63;
+      --accent-bone: #EAE3D5;
+      --accent-bone-text: #121214;
+      --accent-green: #22C55E;
+      --accent-green-soft: rgba(34, 197, 94, 0.14);
+      --accent-yellow: #EAB308;
+      --accent-yellow-soft: rgba(234, 179, 8, 0.15);
+      --accent-red: #F05252;
+      --accent-red-soft: rgba(240, 82, 82, 0.15);
+      --accent-blue: #3B82F6;
+      --accent-blue-soft: rgba(59, 130, 246, 0.14);
+      --header-height: 64px;
+      --sidebar-width: 248px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* ================= SCREEN LOCK / AUTH ================= */
+    #authScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at top, #1A1A1E 0%, #0E0E0F 72%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-y: auto;
+      padding: 28px 18px 48px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--accent-bone);
+      color: var(--accent-bone-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-weight: 800;
+    }
+
+    .auth-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+
+    .auth-mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-mode-tab.active {
+      background: var(--accent-bone);
+      color: var(--accent-bone-text);
+    }
+
+    .oauth-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .oauth-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      border-radius: 14px;
+      padding: 11px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .oauth-btn.selected, .oauth-btn:hover {
+      border-color: var(--accent-bone);
+      background: rgba(234, 227, 213, 0.12);
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: transparent;
+      transition: 0.15s;
+    }
+
+    .pin-dot.filled {
+      background: var(--accent-bone);
+      border-color: var(--accent-bone);
+      transform: scale(1.1);
+    }
+
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 276px;
+      margin: 0 auto;
+    }
+
+    .pin-key {
+      height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pin-key:active { background: var(--accent-bone); color: var(--accent-bone-text); }
+
+    /* ================= TOP HEADER (FB STYLE, ZERO OVERLAP) ================= */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: rgba(14, 14, 15, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 8px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-logo-pill {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 50%;
+      background: var(--accent-bone);
+      color: var(--accent-bone-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+    }
+
+    .header-title-wrap {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .header-app-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 2px 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .status-dot.green { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
+    .status-dot.yellow { background: var(--accent-yellow); box-shadow: 0 0 8px var(--accent-yellow); }
+    .status-dot.red { background: var(--accent-red); box-shadow: 0 0 8px var(--accent-red); }
+
+    .header-subtitle {
+      font-size: 10px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .icon-circle-btn:hover {
+      border-color: var(--accent-bone);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -4px;
+      right: -3px;
+      background: var(--accent-red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* ================= DESKTOP / IPAD SIDEBAR & MOBILE DOCK ================= */
+    .desktop-sidebar {
+      display: none;
+    }
+
+    .mobile-dock {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      height: 68px;
+      background: rgba(24, 24, 27, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      z-index: 880;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 0 6px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 2px;
+      border-radius: 14px;
+      min-width: 0;
+    }
+
+    .dock-item.active {
+      color: var(--accent-bone);
+      font-weight: 800;
+    }
+
+    .dock-item.center-quote {
+      position: relative;
+      top: -12px;
+    }
+
+    .dock-center-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent-bone);
+      color: var(--accent-bone-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(234, 227, 213, 0.25);
+      border: 3px solid var(--bg-base);
+    }
+
+    .fab-add {
+      position: fixed;
+      right: 16px;
+      bottom: 94px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent-bone);
+      color: var(--accent-bone-text);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      z-index: 870;
+    }
+
+    .main-workspace {
+      padding-top: calc(var(--header-height) + 14px);
+      padding-left: 14px;
+      padding-right: 14px;
+      padding-bottom: 170px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-dock {
+        display: none !important;
+      }
+
+      .desktop-sidebar {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        bottom: 0;
+        width: var(--sidebar-width);
+        background: var(--bg-card);
+        border-right: 1px solid var(--border-subtle);
+        padding: 16px 12px;
+        gap: 6px;
+        z-index: 850;
+        overflow-y: auto;
+      }
+
+      .sidebar-btn {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 13px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .sidebar-btn:hover {
+        background: var(--bg-elevated);
+        color: var(--text-primary);
+      }
+
+      .sidebar-btn.active {
+        background: var(--accent-bone);
+        color: var(--accent-bone-text);
+        font-weight: 800;
+      }
+
+      .main-workspace {
+        margin-left: var(--sidebar-width);
+        padding: calc(var(--header-height) + 22px) 26px 96px;
+        max-width: none;
+      }
+
+      .fab-add {
+        right: 28px;
+        bottom: 28px;
+      }
+    }
+
+    /* ================= CARDS, BUTTONS & FORMS ================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-elevated {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .btn-bone {
+      background: var(--accent-bone);
+      color: var(--accent-bone-text);
+      border: 1px solid var(--accent-bone);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: 0.15s;
+    }
+
+    .btn-bone:hover { opacity: 0.92; }
+
+    .btn-back-prominent {
+      background: var(--accent-bone);
+      color: var(--accent-bone-text);
+      border: 2px solid #FFFFFF;
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 16px rgba(234, 227, 213, 0.28);
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-green {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-blue {
+      background: var(--accent-blue-soft);
+      color: #60A5FA;
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-coral {
+      background: var(--accent-red);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    input.input-field, select.input-field, textarea.input-field {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input.input-field:focus, select.input-field:focus, textarea.input-field:focus {
+      border-color: var(--accent-bone);
+    }
+
+    .stack-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .stack-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* ================= AVATAR EDITABLE ================= */
+    .avatar-wrap {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-strong);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-bone);
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-edit-badge {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-bone);
+      color: var(--accent-bone-text);
+      border: 2px solid var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ================= MONEY MANAGER TRANSACTION SHEET ================= */
+    .mm-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mm-tab {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .mm-tab.active-ingreso {
+      border-color: var(--accent-blue);
+      color: #60A5FA;
+      background: var(--accent-blue-soft);
+    }
+
+    .mm-tab.active-gasto {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+      background: var(--accent-red-soft);
+    }
+
+    .mm-tab.active-transferencia {
+      border-color: var(--accent-bone);
+      color: var(--accent-bone);
+      background: rgba(234, 227, 213, 0.14);
+    }
+
+    .mm-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mm-row-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .mm-line-input {
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 4px;
+      outline: none;
+    }
+
+    /* ================= CLAUSE SEMAPHORE ================= */
+    .clause-card {
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      border-left: 5px solid var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .clause-card.verde {
+      border-left-color: var(--accent-green);
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.10) 0%, var(--bg-elevated) 38%);
+    }
+
+    .clause-card.amarillo {
+      border-left-color: var(--accent-yellow);
+      background: linear-gradient(90deg, rgba(234, 179, 8, 0.11) 0%, var(--bg-elevated) 38%);
+    }
+
+    .clause-card.rojo {
+      border-left-color: var(--accent-red);
+      background: linear-gradient(90deg, rgba(240, 82, 82, 0.11) 0%, var(--bg-elevated) 38%);
+    }
+
+    /* ================= SOCIAL DELIVERABLES CARDS ================= */
+    .social-post-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .social-post-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .social-media-preview {
+      position: relative;
+      width: 100%;
+      background: #101013;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .social-media-preview img, .social-media-preview video {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .social-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 9500;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 18px 12px 64px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* ================= CLIENT ISOLATED PORTAL MODE ================= */
+    body.client-portal-active .top-header,
+    body.client-portal-active .desktop-sidebar,
+    body.client-portal-active .mobile-dock,
+    body.client-portal-active .fab-add {
+      display: none !important;
+    }
+
+    body.client-portal-active .main-workspace {
+      margin-left: 0 !important;
+      padding-top: 20px !important;
+      padding-bottom: 60px !important;
+      max-width: 680px !important;
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent-bone);
+      color: var(--accent-bone-text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      z-index: 99999;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toastBanner" class="toast-banner"></div>
+  <input type="file" id="globalClientAvatarInput" accept="image/*" style="display:none" />
+
+  <!-- ================= AUTH / LOGIN & NEW USER REGISTRATION ================= -->
+  <div id="authScreen">
+    <div class="auth-card">
+      <div class="brand-mark">MG</div>
+      <div style="text-align:center; margin-bottom:14px;">
+        <div style="font-size:18px; font-weight:800; letter-spacing:-0.3px;">Trabajo de Bolsillo</div>
+        <div style="font-size:11px; color:var(--text-secondary); font-weight:700; letter-spacing:0.6px; margin-top:2px;">
+          MARIOA GALLETA — FOTÓGRAFO &amp; FILMMAKER
+        </div>
+        <div id="syncBadgeAuth" style="display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:4px 10px; border-radius:999px; background:var(--accent-green-soft); color:var(--accent-green); font-size:11px; font-weight:700;">
+          <span class="status-dot green"></span> Base de datos multi-usuario lista
+        </div>
+      </div>
+
+      <div class="auth-mode-tabs">
+        <button type="button" id="tabLoginMode" class="auth-mode-tab active" onclick="switchAuthMode('login')">Iniciar Sesión</button>
+        <button type="button" id="tabRegisterMode" class="auth-mode-tab" onclick="switchAuthMode('register')">Registrar Usuario Nuevo</button>
+      </div>
+
+      <!-- LOGIN VIEW -->
+      <div id="authLoginPane">
+        <label class="field-label">Acceso rápido con método vinculado</label>
+        <div class="oauth-grid">
+          <button type="button" class="oauth-btn" onclick="quickLoginProvider('apple')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+            Apple
+          </button>
+          <button type="button" class="oauth-btn" onclick="quickLoginProvider('email')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>
+            Correo
+          </button>
+          <button type="button" class="oauth-btn" onclick="quickLoginProvider('phone')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            Teléfono
+          </button>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label class="field-label">Usuario activo en Base de Datos</label>
+          <select id="loginUserSelect" class="input-field" onchange="onSelectLoginUser()"></select>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label class="field-label">O escribe tu Apple ID, Correo o Teléfono registrado</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="loginIdentifierInput" class="input-field" placeholder="Ej. marioa.galleta21@gmail.com o +52 56..." />
+            <button type="button" class="btn-bone" onclick="loginByIdentifier()">Entrar</button>
+          </div>
+        </div>
+
+        <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px;">
+          PIN de acceso rápido (<span id="selectedUserHint" class="mono">1234</span>)
+        </div>
+        <div class="pin-dots" id="pinDotsContainer">
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+        </div>
+        <div class="pin-pad">
+          <button type="button" class="pin-key" onclick="pressPin('1')">1</button>
+          <button type="button" class="pin-key" onclick="pressPin('2')">2</button>
+          <button type="button" class="pin-key" onclick="pressPin('3')">3</button>
+          <button type="button" class="pin-key" onclick="pressPin('4')">4</button>
+          <button type="button" class="pin-key" onclick="pressPin('5')">5</button>
+          <button type="button" class="pin-key" onclick="pressPin('6')">6</button>
+          <button type="button" class="pin-key" onclick="pressPin('7')">7</button>
+          <button type="button" class="pin-key" onclick="pressPin('8')">8</button>
+          <button type="button" class="pin-key" onclick="pressPin('9')">9</button>
+          <button type="button" class="pin-key" style="font-size:12px;" onclick="clearPin()">Borrar</button>
+          <button type="button" class="pin-key" onclick="pressPin('0')">0</button>
+          <button type="button" class="pin-key" style="background:var(--accent-bone); color:var(--accent-bone-text); font-size:13px;" onclick="unlockApp()">OK</button>
+        </div>
+      </div>
+
+      <!-- REGISTER NEW USER VIEW -->
+      <div id="authRegisterPane" style="display:none;">
+        <label class="field-label">1. Elige canal principal de registro</label>
+        <div class="oauth-grid" id="regProviderButtons">
+          <button type="button" class="oauth-btn selected" data-prov="apple" onclick="selectRegProvider('apple')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+            Apple
+          </button>
+          <button type="button" class="oauth-btn" data-prov="email" onclick="selectRegProvider('email')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>
+            Correo
+          </button>
+          <button type="button" class="oauth-btn" data-prov="phone" onclick="selectRegProvider('phone')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            Teléfono
+          </button>
+        </div>
+
+        <div style="display:grid; gap:10px;">
+          <div>
+            <label class="field-label">Nombre Completo del Compañero / Usuario</label>
+            <input type="text" id="regName" class="input-field" placeholder="Ej. Carlos Mendoza" />
+          </div>
+          <div>
+            <label class="field-label">Rol / Especialidad</label>
+            <input type="text" id="regRole" class="input-field" placeholder="Ej. 2da Cámara / Editor" />
+          </div>
+          <div>
+            <label class="field-label">ID de Apple vinculado (Obligatorio en Cuenta)</label>
+            <input type="email" id="regApple" class="input-field" placeholder="usuario@icloud.com" />
+          </div>
+          <div>
+            <label class="field-label">Correo Electrónico vinculado</label>
+            <input type="email" id="regEmail" class="input-field" placeholder="usuario@gmail.com" />
+          </div>
+          <div>
+            <label class="field-label">Teléfono WhatsApp vinculado</label>
+            <input type="tel" id="regPhone" class="input-field" placeholder="+52 55 0000 0000" />
+          </div>
+          <div>
+            <label class="field-label">PIN personal de 4 dígitos</label>
+            <input type="text" id="regPin" maxlength="4" pattern="[0-9]*" inputmode="numeric" class="input-field mono" value="1234" />
+          </div>
+          <button type="button" class="btn-bone" style="width:100%; padding:13px; margin-top:4px;" onclick="registerNewUser()">
+            Crear Usuario en Base de Datos y Entrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOP HEADER (FB STYLE) ================= -->
+  <header class="top-header">
+    <div class="header-left">
+      <button type="button" class="header-logo-pill" title="Cuenta y Perfil" onclick="navigateTo('cuenta')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg>
+      </button>
+      <div class="header-title-wrap">
+        <div class="header-title-row">
+          <span class="header-app-name">Trabajo de Bolsillo</span>
+          <button type="button" class="status-pill-btn" onclick="cycleActivityStatus()" title="Cambiar estado de disponibilidad en vivo">
+            <span id="liveStatusDot" class="status-dot green"></span>
+            <span id="liveStatusText" style="font-size:10px; font-weight:800; color:var(--text-primary);">Activo</span>
+          </button>
+        </div>
+        <div class="header-subtitle" id="headerSubBrand">MARIOA GALLETA · CDMX <span id="cdmxLiveClock" class="mono"></span></div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="icon-circle-btn" title="Nuevo Movimiento / Gasto" onclick="openTxModal('gasto')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button type="button" class="icon-circle-btn" title="Buscador Global" onclick="openGlobalSearch()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button type="button" class="icon-circle-btn" title="Entregables & Galerías" onclick="navigateTo('entregables')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="badge-count" id="headerDeliverablesBadge">2</span>
+      </button>
+      <button type="button" class="icon-circle-btn" title="Bloquear Pantalla" onclick="lockApp()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= DESKTOP / IPAD SIDEBAR ================= -->
+  <aside class="desktop-sidebar">
+    <button type="button" class="sidebar-btn active" data-nav="inicio" onclick="navigateTo('inicio')">Inicio</button>
+    <button type="button" class="sidebar-btn" data-nav="agenda" onclick="navigateTo('agenda')">Agenda CDMX</button>
+    <button type="button" class="sidebar-btn" data-nav="cotizar" onclick="navigateTo('cotizar')">Cotizar &amp; Paquetes</button>
+    <button type="button" class="sidebar-btn" data-nav="pedidos" onclick="navigateTo('pedidos')">Pedidos &amp; Contratos</button>
+    <button type="button" class="sidebar-btn" data-nav="archivos" onclick="navigateTo('archivos')">Gestor Drive 400GB</button>
+    <div style="height:1px; background:var(--border-subtle); margin:8px 0;"></div>
+    <button type="button" class="sidebar-btn" data-nav="cuenta" onclick="navigateTo('cuenta')">Cuenta, Cartera &amp; Cláusulas</button>
+  </aside>
+
+  <!-- ================= MAIN WORKSPACE ================= -->
+  <main class="main-workspace" id="mainWorkspace"></main>
+
+  <!-- ================= FLOATING ACTION BUTTON ================= -->
+  <button type="button" class="fab-add" title="Registrar Movimiento / Gasto Rápido" onclick="openTxModal('gasto')">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  </button>
+
+  <!-- ================= MOBILE FLOATING DOCK ================= -->
+  <nav class="mobile-dock">
+    <button type="button" class="dock-item active" data-nav="inicio" onclick="navigateTo('inicio')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button type="button" class="dock-item" data-nav="agenda" onclick="navigateTo('agenda')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Agenda</span>
+    </button>
+    <button type="button" class="dock-item center-quote" data-nav="cotizar" onclick="navigateTo('cotizar')">
+      <div class="dock-center-circle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/></svg>
+      </div>
+      <span>Cotizar</span>
+    </button>
+    <button type="button" class="dock-item" data-nav="pedidos" onclick="navigateTo('pedidos')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      <span>Pedidos</span>
+    </button>
+    <button type="button" class="dock-item" data-nav="archivos" onclick="navigateTo('archivos')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span>Archivos</span>
+    </button>
+  </nav>
+
+  <!-- ================= MODAL: MONEY MANAGER TRANSACTION / EXPENSE ================= -->
+  <div id="txModal" class="modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <button type="button" class="btn-back-prominent" onclick="closeModal('txModal')">← Volver</button>
+        <div style="font-size:15px; font-weight:800;" id="txModalHeaderTitle">Trans. · Gasto</div>
+        <div style="width:68px;"></div>
+      </div>
+
+      <div class="mm-tabs">
+        <button type="button" id="mmTabIngreso" class="mm-tab" onclick="setTxType('ingreso')">Ingreso</button>
+        <button type="button" id="mmTabGasto" class="mm-tab active-gasto" onclick="setTxType('gasto')">Gasto</button>
+        <button type="button" id="mmTabTransferencia" class="mm-tab" onclick="setTxType('transferencia')">Transferencia</button>
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-row-label">Pedido</div>
+        <select id="txOrderSelect" class="mm-line-input" style="background:var(--bg-input); border-radius:8px; padding:8px;"></select>
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-row-label">Fecha</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <input type="datetime-local" id="txDateInput" class="mm-line-input" />
+          <label style="font-size:11px; color:var(--text-secondary); display:flex; align-items:center; gap:4px; white-space:nowrap;">
+            <input type="checkbox" id="txRepeatCheck" /> Repetir
+          </label>
+        </div>
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-row-label">Importe</div>
+        <input type="number" step="0.01" id="txAmountInput" class="mm-line-input mono" placeholder="$ 0.00 MXN" />
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-row-label">Categoría</div>
+        <select id="txCategoryInput" class="mm-line-input" style="background:var(--bg-input); border-radius:8px; padding:8px;">
+          <option value="Transporte / Uber / Metro">Transporte / Uber / Metro</option>
+          <option value="Alimentos / Viáticos">Alimentos / Viáticos</option>
+          <option value="Impresiones 4x6 / Photobook">Impresiones 4x6 / Photobook</option>
+          <option value="Permiso de Locación">Permiso de Locación</option>
+          <option value="Suscripciones (Lightroom/iCloud/Epidemic)">Suscripciones (Lightroom/iCloud/Epidemic)</option>
+          <option value="Abono Mensualidad Equipo ($1,750)">Abono Mensualidad Equipo ($1,750)</option>
+          <option value="Anticipo 50% / Liquidación Cliente">Anticipo 50% / Liquidación Cliente</option>
+          <option value="Traspaso Efectivo ↔ Revolut">Traspaso Efectivo ↔ Revolut</option>
+        </select>
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-row-label">Cuenta</div>
+        <select id="txAccountInput" class="mm-line-input" style="background:var(--bg-input); border-radius:8px; padding:8px;">
+          <option value="Revolut">Banco Revolut (CLABE)</option>
+          <option value="Efectivo">Efectivo en Cartera</option>
+        </select>
+      </div>
+
+      <div class="mm-row">
+        <div class="mm-row-label">Nota</div>
+        <input type="text" id="txNoteInput" class="mm-line-input" placeholder="Ej. Uber a locación / Ticket Oxxo / Captura SPEI" />
+      </div>
+
+      <div style="padding:12px 0;">
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+          <button type="button" class="pill-tag" style="cursor:pointer;" onclick="appendTxTag('#Viáticos')">+ #Viáticos</button>
+          <button type="button" class="pill-tag" style="cursor:pointer;" onclick="appendTxTag('#TicketFísico')">+ #TicketFísico</button>
+          <button type="button" class="pill-tag" style="cursor:pointer;" onclick="appendTxTag('#CapturaBanco')">+ #CapturaBanco</button>
+          <button type="button" class="pill-tag" style="cursor:pointer;" onclick="appendTxTag('#Equipo')">+ #Equipo</button>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--border-strong); padding-bottom:8px;">
+          <input type="text" id="txDescInput" class="mm-line-input" placeholder="Descripción o referencia de comprobante..." />
+          <label class="btn-ghost" style="padding:8px 11px; cursor:pointer; flex-shrink:0;" title="Subir foto de ticket o captura bancaria">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <input type="file" id="txReceiptFileInput" accept="image/*" style="display:none" onchange="handleTxReceiptPreview(this)" />
+          </label>
+        </div>
+        <div id="txReceiptPreviewBox" style="margin-top:10px; display:none;"></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1.6fr 1fr; gap:10px; margin-top:8px;">
+        <button type="button" class="btn-coral" onclick="saveTransaction(false)">Guardar</button>
+        <button type="button" class="btn-ghost" onclick="saveTransaction(true)">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: GENERIC VIEWER (CONTRACT / SURVEY / SEARCH) ================= -->
+  <div id="genericModal" class="modal-backdrop">
+    <div class="modal-panel" id="genericModalContent"></div>
+  </div>
+
+  <script>
+    /* ================= DEFAULT AVATARS & QUOTES ================= */
+    const DEFAULT_AVATAR_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#222226"/><circle cx="50" cy="38" r="18" fill="#EAE3D5"/><path d="M20 88c4-18 18-26 30-26s26 8 30 26" fill="#EAE3D5"/></svg>'
+    );
+
+    const STUDIO_QUOTES = [
+      'Tu mirada cinematográfica vale tanto como la disciplina con la que proteges tu negocio.',
+      'Cada folio cerrado con contrato y anticipo respalda tu equipo y tu paz mental.',
+      'La luz natural pasa en minutos; una cotización clara se queda en firme.'
+    ];
+
+    /* ================= ALL 39 CLAUSES WITH SEMAPHORE ================= */
+    const ALL_CLAUSES = [
+      { num: 1, sem: 'verde', title: 'ANTICIPO Y ESQUEMA DE PAGOS (50/50)', text: 'La fecha del servicio se aparta únicamente con el pago del 50% de anticipo no reembolsable y la firma del presente contrato. El 50% restante deberá liquidarse previo a la entrega del material final o a más tardar 3 días antes del evento, según lo estipulado en la cotización.' },
+      { num: 2, sem: 'amarillo', title: 'VIGENCIA DE COTIZACIÓN E IMPUESTOS', text: 'Toda cotización personalizada tiene una vigencia de 15 días naturales a partir de su emisión e incluye el 16% de IVA al cierre.' },
+      { num: 3, sem: 'verde', title: 'FACTURACIÓN Y DATOS FISCALES', text: 'En caso de requerir factura (CFDI), el cliente deberá solicitarla dentro del mismo mes calendario en que realizó el pago, enviando su Constancia de Situación Fiscal actualizada y uso de CFDI. No se realizarán refacturaciones por errores en los datos proporcionados por el cliente.' },
+      { num: 4, sem: 'verde', title: 'EXCLUSIVIDAD DE FECHA', text: 'En coberturas de eventos sociales, el realizador atiende un solo evento por día con el fin de garantizar enfoque y calidad total en el servicio.' },
+      { num: 5, sem: 'verde', title: 'PUNTUALIDAD Y TOLERANCIA', text: 'Se otorga una tolerancia máxima de 15 minutos respecto a la hora de inicio pactada. El tiempo contratado corre de manera continua desde la hora acordada; los retrasos atribuibles al cliente no extienden el horario del servicio ni obligan a compensar minutos perdidos.' },
+      { num: 6, sem: 'verde', title: 'TIEMPO DE COBERTURA, TRASLADOS Y HORAS EXTRA', text: 'El tiempo de cobertura corre de forma continua desde la hora pactada, incluyendo los traslados entre locaciones el mismo día (salvo intermedio acordado por escrito). Si el evento o sesión se retrasa o el cliente solicita tiempo adicional, se cotizará por hora extra sujeta a disponibilidad.' },
+      { num: 7, sem: 'verde', title: 'ITINERARIOS, GUIONES Y CONGELAMIENTO DE CAMBIOS', text: 'En eventos, el itinerario definitivo deberá entregarse al menos 5 días antes de la fecha; en producciones para negocios, el guion o lista de tomas aprobadas se cerrará 48 horas antes de grabar. Cualquier cambio de último momento quedará sujeto a viabilidad técnica y al tiempo contratado.' },
+      { num: 8, sem: 'verde', title: 'PREPARACIÓN DEL ESPACIO, PRODUCTOS Y PARTICIPANTES', text: 'En sesiones comerciales, el local deberá encontrarse limpio, iluminado y con los productos o platillos listos a la hora pactada (el tiempo de espera correrá dentro de las horas contratadas). En sesiones de retrato, el paquete cubre exclusivamente al titular, pareja o grupo acordado; acompañantes adicionales o mascotas sin previo aviso podrán generar ajuste de tarifa.' },
+      { num: 9, sem: 'amarillo', title: 'CAMBIOS DE FECHA Y REAGENDAMIENTO', text: 'Todo reagendamiento está sujeto a disponibilidad de agenda y deberá solicitarse con anticipación (en eventos sociales o producciones mayores, con un mínimo de 15 días naturales de anticipación).' },
+      { num: 10, sem: 'verde', title: 'CANCELACIÓN Y NO-SHOW', text: 'En caso de cancelación definitiva por parte del cliente o inasistencia sin previo aviso (no-show), el 50% de anticipo no será reembolsable, ya que cubre el bloqueo exclusivo de fecha y el trabajo de preproducción realizado.' },
+      { num: 11, sem: 'amarillo', title: 'TIEMPOS DE ENTREGA', text: 'El tiempo de entrega digital en eventos sociales es de 10 a 15 días hábiles en promedio según la magnitud del evento (sumando tiempo adicional de producción en caso de incluir impresiones, álbum o video de larga duración). En sesiones de retrato y proyectos para negocios, la entrega digital se realiza en un plazo de 7 días hábiles.' },
+      { num: 12, sem: 'amarillo', title: 'SERVICIOS EXTRA Y ENTREGAS URGENTES', text: 'El cliente podrá solicitar servicios adicionales con costo extra, tales como entrega urgente o adelanto de galería, fotografías extra editadas, horas adicionales de cobertura y entregables físicos. (Referencia en retratos: entrega urgente 48–72 hrs por +$450 MXN IVA incl. y foto extra editada por $90 MXN IVA incl.).' },
+      { num: 13, sem: 'amarillo', title: 'REVISIONES Y PLAZO DE APROBACIÓN EN VIDEO/NEGOCIOS', text: 'Tras el envío del primer corte de video o galería de selección, se incluye el número de rondas de ajustes menores pactadas (1 a 2 rondas). El cliente contará con 5 días hábiles para enviar sus observaciones agrupadas; de no recibir respuesta en dicho plazo, el material se dará por aprobado automáticamente.' },
+      { num: 14, sem: 'verde', title: 'GALERÍAS DE PRUEBA Y MARCA DE AGUA', text: 'En caso de enviarse pruebas sin editar para selección previa, todas las imágenes contendrán marca de agua y queda estrictamente prohibida su descarga, captura de pantalla o difusión en redes sociales antes de la selección y liquidación final.' },
+      { num: 15, sem: 'verde', title: 'RESPALDO DIGITAL Y VIGENCIA DE DESCARGA', text: 'El enlace de descarga digital permanecerá activo durante 30 días naturales posteriores a la entrega. Concluido ese plazo, el cliente será responsable del resguardo de sus archivos; cualquier solicitud posterior de recuperación desde respaldo físico generará un cargo por gestión de archivo.' },
+      { num: 16, sem: 'verde', title: 'EXCLUSIONES GENERALES', text: 'El servicio no incluye entrega de archivos RAW ni material en bruto, boletos o entradas a recintos privados, traslados fuera de la zona metropolitana ni viáticos adicionales. En eventos tampoco incluye permisos de locación o iglesia con costo ni alimentos del equipo en coberturas mayores a 5 horas. En sesiones de retrato no incluye permisos de locación mayores a $100 MXN ni servicios de maquillaje o vestuario.' },
+      { num: 17, sem: 'verde', title: 'PERMISOS, MULTAS Y DESALOJOS', text: 'Si el cliente selecciona una locación sin gestionar los permisos correspondientes y las autoridades o personal de seguridad interrumpen, multan o desalojan la producción, el tiempo perdido contará como tiempo efectivo de servicio sin obligación de reponer la sesión ni reembolsar pagos.' },
+      { num: 18, sem: 'verde', title: 'AUTORÍA, ESTILO ARTÍSTICO Y PROHIBICIÓN DE ALTERACIÓN', text: 'La selección final, edición y colorización responden al criterio estético y cinematográfico del realizador. El cliente no podrá aplicar filtros, recortes destructivos ni re-editar las fotografías o videos entregados sin autorización previa por escrito.' },
+      { num: 19, sem: 'verde', title: 'CALIDAD Y COMPRESIÓN EN PLATAFORMAS DIGITALES', text: 'Los archivos se entregan optimizados y en alta resolución; el realizador no se hace responsable por la pérdida de nitidez, compresión de color o recorte automático que apliquen plataformas como Instagram, TikTok, Facebook o WhatsApp al momento de su publicación.' },
+      { num: 20, sem: 'verde', title: 'LICENCIA DE USO COMERCIAL, REVENTA Y CRÉDITOS', text: 'En retratos y eventos el uso del material es estrictamente personal; en negocios se otorga licencia de uso comercial exclusiva para las redes sociales del negocio contratante. Queda prohibida la venta, cesión o entrega del material a terceros, patrocinadores o proveedores del evento sin licencia adicional. En publicaciones comerciales o editoriales se deberá otorgar crédito visible al realizador.' },
+      { num: 21, sem: 'verde', title: 'AUTORIZACIÓN DE IMAGEN DE TERCEROS (NEGOCIOS)', text: 'El cliente comercial es responsable de contar con la autorización expresa de uso de imagen de sus empleados, clientes o modelos que aparezcan frente a cámara dentro de su establecimiento.' },
+      { num: 22, sem: 'verde', title: 'USO DE PORTAFOLIO', text: 'El realizador conserva el derecho de utilizar una selección del material producido en su portafolio profesional, sitio web y redes sociales con fines demostrativos, salvo acuerdo escrito de confidencialidad.' },
+      { num: 23, sem: 'verde', title: 'DERECHOS DE AUDIO Y MÚSICA', text: 'Todos los videos incluyen música libre de derechos (Epidemic Sound). Si el cliente solicita expresamente música con copyright o audio comercial de tendencia, se le notifica que no cuenta con dichos derechos y el realizador no se hace responsable por bloqueos, silencio de audio, restricciones o baneos en plataformas digitales.' },
+      { num: 24, sem: 'verde', title: 'INTERFERENCIA DE TERCEROS E INVITADOS', text: 'En eventos sociales, el realizador no será responsable si familiares o invitados con teléfonos celulares u otras cámaras obstruyen encuadres clave (entrada, primer baile, pastel o brindis) impidiendo capturar la toma limpia.' },
+      { num: 25, sem: 'verde', title: 'SEGURIDAD DEL PERSONAL Y DAÑOS AL EQUIPO', text: 'El realizador podrá suspender temporal o definitivamente la cobertura sin obligación de reembolso si existen agresiones, acoso o riesgos físicos graves. Asimismo, cualquier daño, caída o pérdida provocada al equipo fotográfico, de iluminación o soporte por el cliente, sus invitados, empleados o mascotas será cubierta al 100% por el contratante.' },
+      { num: 26, sem: 'amarillo', title: 'EMERGENCIAS, FUERZA MAYOR Y LÍMITE DE RESPONSABILIDAD', text: 'Ante clima adverso extremo, cortes de energía o causas de fuerza mayor, el servicio se reprogramará de común acuerdo. En caso extremo de enfermedad grave o accidente comprobable del realizador titular, este podrá asignar a un suplente de nivel equivalente bajo la misma dirección de edición o reembolsar íntegramente lo pagado. En cualquier escenario de falla técnica catastrófica, la responsabilidad máxima del realizador se limita estrictamente al reembolso total de las cantidades efectivamente pagadas por el cliente.' },
+      { num: 27, sem: 'amarillo', title: 'ACUERDO ÍNTEGRO', text: 'El presente contrato y su cotización anexa sustituyen cualquier acuerdo verbal o mensaje previo; toda modificación posterior deberá realizarse por escrito y ser aceptada por ambas partes.' },
+      { num: 28, sem: 'rojo', title: 'INCUMPLIMIENTO DE FECHA DE SESIÓN O EVENTO POR CAUSA IMPUTABLE AL REALIZADOR', text: 'Si el realizador no asiste a la sesión o evento en la fecha y horario pactados por causas atribuibles a su responsabilidad (sin que medie fuerza mayor, emergencia médica comprobable o falla imputable al cliente), se reembolsará al 100% cualquier anticipo o pago recibido y, si el cliente lo desea, se buscará reprogramar sin recargos adicionales.' },
+      { num: 29, sem: 'rojo', title: 'RETRASO EN LA ENTREGA DEL MATERIAL', text: 'Si el realizador excede el plazo de entrega pactado sin causa justificada ni aviso previo por escrito al cliente, el cliente tendrá derecho a solicitar una bonificación proporcional o descuento acordado sobre el saldo pendiente, o bien un ajuste en cargos extras (como entrega urgente) si el retraso fue provocado por el realizador.' },
+      { num: 30, sem: 'rojo', title: 'COMPENSACIÓN POR RETRASO DE LLEGADA DEL REALIZADOR', text: 'Si el realizador llega tarde a la sesión o evento por causas propias (fuera de la tolerancia acordada o de imprevistos de tráfico/fuerza mayor notificados), el tiempo efectivo de cobertura se respetará o compensará al final del servicio (siempre que el lugar y el itinerario lo permitan), sin cobrar horas extra por ese lapso.' },
+      { num: 31, sem: 'rojo', title: 'DEVOLUCIÓN ÍNTEGRA ANTE CANCELACIÓN UNILATERAL DEL REALIZADOR', text: 'Si el realizador cancela el servicio de manera unilateral y definitiva antes de la fecha pactada (fuera de fuerza mayor o emergencia médica grave), devolverá el 100% de las cantidades pagadas por el cliente en un plazo máximo de 5 días hábiles.' },
+      { num: 32, sem: 'rojo', title: 'PROTECCIÓN DE ANTICIPO EN CASO DE REEMPLAZO NO ACEPTADO', text: 'Si por emergencia médica o accidente del realizador titular se propone un suplente y el cliente no está de acuerdo con el cambio por motivos razonables, el cliente podrá optar por el reembolso íntegro de lo pagado sin penalización alguna.' },
+      { num: 33, sem: 'rojo', title: 'CONFIDENCIALIDAD Y VETO DE PUBLICACIÓN A PETICIÓN DEL CLIENTE', text: 'El cliente podrá solicitar por escrito (antes o durante la entrega) que sus fotografías o videos no se publiquen en portafolio ni redes sociales del realizador (ya sea de forma temporal o definitiva, por motivos de privacidad, seguridad o lanzamiento comercial), comprometiéndose el realizador a respetar dicha reserva.' },
+      { num: 34, sem: 'rojo', title: 'CUMPLIMIENTO DEL ALCANCE PACTADO EN ENTREGABLES', text: 'El realizador se obliga a entregar la cantidad mínima de fotografías editadas, videos o piezas acordadas en la cotización o paquete contratado, respetando los formatos y especificaciones descritas.' },
+      { num: 35, sem: 'rojo', title: 'RESGUARDO DILIGENTE DE ARCHIVOS DURANTE PRODUCCIÓN Y EDICIÓN', text: 'Desde el momento de la captura hasta la entrega del material final, el realizador se compromete a tratar los archivos con diligencia profesional y a mantener copias de respaldo durante el proceso de edición y el periodo activo de descarga.' },
+      { num: 36, sem: 'rojo', title: 'TRANSPARENCIA EN COSTOS Y PROHIBICIÓN DE CARGOS OCULTOS', text: 'No se aplicarán cargos adicionales, viáticos extra ni costos por edición o ajustes incluidos que no hayan sido informados previamente por escrito o contemplados en las condiciones y exclusiones aceptadas por el cliente.' },
+      { num: 37, sem: 'rojo', title: 'RESPETO A LOS ACUERDOS DE HORARIO Y PAUSAS', text: 'El realizador respetará los horarios acordados con el cliente y coordinará con anticipación cualquier pausa necesaria, evitando interrumpir momentos clave del evento o sesión sin necesidad.' },
+      { num: 38, sem: 'rojo', title: 'TRATO RESPETUOSO Y PROFESIONALISMO EN SERVICIO', text: 'El realizador y cualquier apoyo o asistente asignado mantendrán en todo momento una conducta profesional, respetuosa y discreta con el cliente, sus invitados, colaboradores o personal del establecimiento.' },
+      { num: 39, sem: 'rojo', title: 'CANAL CLARO DE COMUNICACIÓN Y SEGUIMIENTO', text: 'El realizador mantendrá informado al cliente sobre el estatus general de su entrega (confirmación de recepción de selección, avances relevantes o cualquier ajuste necesario en los tiempos estimados).' }
+    ];
+
+    /* ================= PACKAGES CATALOG (FROM PDFs) ================= */
+    const CATALOG_PACKAGES = [
+      { id: 'ret-1', category: 'Retratos', name: '1. Retrato Personal (1 hr)', price: 1400, costOp: 340, desc: '1 hr exterior · 12 fotos editadas alta res · Formatos IG/TikTok/FB · 2 impresiones 4x6" en sobre.' },
+      { id: 'ret-2', category: 'Retratos', name: '2. Retrato Conceptual & Dirección Visual (2 hrs)', price: 2200, costOp: 460, desc: 'Planeación previa · 2 hrs estudio/exterior · 20 fotos alta res · 5 impresiones 4x6" · Permiso básico hasta $100.' },
+      { id: 'ret-3', category: 'Retratos', name: '3. Producción Editorial / Cine RGB (3 hrs)', price: 3400, costOp: 500, desc: 'Moodboard · 3 hrs iluminación RGB · 30 fotos retoque fino · 8 impresiones 4x6" · Permiso básico hasta $100.' },
+      { id: 'neg-1', category: 'Negocios', name: '1. Cine Local: Foto "Local & Producto"', price: 1500, costOp: 360, desc: 'Investigación estética · 2 hrs visita · 10 fotos editadas (2 publicaciones IG/FB) · Licencia comercial.' },
+      { id: 'neg-2', category: 'Negocios', name: '2. Cine Local: Video "Reels & TikTok"', price: 2000, costOp: 380, desc: 'Guion previo · 2 hrs grabación · 2 videos 10-35s con Epidemic Sound y color cinematográfico.' },
+      { id: 'neg-3', category: 'Negocios', name: '3. Cine Local: Foto + Video "Marca Completa"', price: 2800, costOp: 420, desc: '3 hrs visita · 10 fotos + 3 videos 10-35s con línea visual unificada y licencia comercial.' },
+      { id: 'evt-1', category: 'Eventos', name: 'Cobertura Social Personalizada (Boda / XV / Evento)', price: 5500, costOp: 950, desc: 'Exclusividad 1 evento/día · Alta resolución + galería privada + reel resumen Epidemic Sound.' }
+    ];
+
+    /* ================= STATE & STORAGE ================= */
+    const STORAGE_KEY = 'trabajo_bolsillo_v7_db';
+    let currentTab = 'inicio';
+    let walletSelectedOrderId = null;
+    let socialSelectedOrderId = null;
+    let clauseFilter = 'all';
+    let pinBuffer = '';
+    let regSelectedProvider = 'apple';
+    let currentTxType = 'gasto';
+    let pendingTxReceiptData = '';
+    let pendingAvatarOrderId = null;
+    let isolatedClientOrderId = null;
+
+    function buildDefaultState() {
+      return {
+        studioConfig: {
+          brandTitle: 'MARIOA GALLETA — FOTÓGRAFO & FILMMAKER',
+          studioShort: 'cookiestudios',
+          email: 'marioa.galleta21@gmail.com',
+          whatsapp: '+52 56 5870 6327',
+          instagram: '@m._galleta',
+          clabeRevolut: '170180010010845325',
+          mpLink: 'https://link.mercadopago.com.mx/cookiestudios',
+          driveRoot: 'https://drive.google.com/drive/my-drive',
+          activeStart: '09:00',
+          activeEnd: '20:00',
+          fundName: 'Fondo Equipo',
+          monthlyGoal: 1750,
+          fundPercent: 10,
+          weeklyClientGoal: 3,
+          monthlyClientGoal: 10,
+          statusColor: 'green'
+        },
+        users: [
+          {
+            id: 'USR-MG-001',
+            name: 'Mario Alberto Marquez Ramirez',
+            role: 'Director · Fotógrafo & Filmmaker',
+            provider: 'apple',
+            appleId: 'marioa.galleta21@icloud.com',
+            email: 'marioa.galleta21@gmail.com',
+            phone: '+52 56 5870 6327',
+            pin: '1234',
+            avatar: DEFAULT_AVATAR_SVG
+          },
+          {
+            id: 'USR-TM-002',
+            name: 'Compañero de Estudio (Prueba)',
+            role: '2da Cámara & Asistente',
+            provider: 'email',
+            appleId: 'equipo.cookiestudios@icloud.com',
+            email: 'equipo@cookiestudios.mx',
+            phone: '+52 55 1234 5678',
+            pin: '1234',
+            avatar: DEFAULT_AVATAR_SVG
+          }
+        ],
+        activeUserId: 'USR-MG-001',
+        nextFolioSeq: 1000000003,
+        orders: [
+          {
+            id: 'ORD-1',
+            folio: '1000000001',
+            clientName: 'Sofía Ramírez Vega',
+            clientPhone: '+52 55 4891 2034',
+            clientAvatar: DEFAULT_AVATAR_SVG,
+            category: 'Retratos',
+            packageName: '2. Retrato Conceptual & Dirección Visual (2 hrs)',
+            eventDate: '2026-12-05T16:30',
+            location: 'Parque México, Hipódromo Condesa, CDMX',
+            mapsUrl: 'https://maps.google.com/?q=Parque+Mexico+CDMX',
+            totalPrice: 2200,
+            paidAmount: 2200,
+            estimatedCost: 460,
+            status: 'Liquidado 100%',
+            driveFolderUrl: 'https://drive.google.com/drive/my-drive',
+            notes: 'Paleta cálida atardecer estilo La La Land · 20 fotos + 5 impresiones 4x6".'
+          },
+          {
+            id: 'ORD-2',
+            folio: '1000000002',
+            clientName: 'Cafetería Bruma & Grano',
+            clientPhone: '+52 55 7320 9912',
+            clientAvatar: DEFAULT_AVATAR_SVG,
+            category: 'Negocios',
+            packageName: '3. Cine Local: Foto + Video "Marca Completa"',
+            eventDate: '2026-12-12T10:00',
+            location: 'Av. Álvaro Obregón 145, Roma Norte, CDMX',
+            mapsUrl: 'https://maps.google.com/?q=Alvaro+Obregon+145+Roma+Norte+CDMX',
+            totalPrice: 2800,
+            paidAmount: 1400,
+            estimatedCost: 420,
+            status: 'Anticipo 50% Pagado',
+            driveFolderUrl: 'https://drive.google.com/drive/my-drive',
+            notes: '10 fotos + 3 reels 9:16 con música Epidemic Sound.'
+          }
+        ],
+        transactions: [
+          {
+            id: 'TX-101',
+            orderId: 'ORD-1',
+            type: 'ingreso',
+            date: '2026-11-20T14:15',
+            amount: 1100,
+            category: 'Anticipo 50% / Liquidación Cliente',
+            account: 'Revolut',
+            note: 'Anticipo 50% SPEI Revolut',
+            desc: 'Folio #1000000001 Sofía Ramírez',
+            receiptImg: ''
+          },
+          {
+            id: 'TX-102',
+            orderId: 'ORD-1',
+            type: 'ingreso',
+            date: '2026-11-26T18:40',
+            amount: 1100,
+            category: 'Anticipo 50% / Liquidación Cliente',
+            account: 'Revolut',
+            note: 'Liquidación 50% final',
+            desc: 'Desbloqueo de descarga alta calidad',
+            receiptImg: ''
+          },
+          {
+            id: 'TX-103',
+            orderId: 'ORD-1',
+            type: 'gasto',
+            date: '2026-11-25T13:10',
+            amount: 245,
+            category: 'Transporte / Uber / Metro',
+            account: 'Efectivo',
+            note: 'Traslado y café en locación Condesa #Viáticos',
+            desc: 'Ticket físico guardado en expediente',
+            receiptImg: ''
+          },
+          {
+            id: 'TX-104',
+            orderId: 'ORD-2',
+            type: 'ingreso',
+            date: '2026-11-27T10:20',
+            amount: 1400,
+            category: 'Anticipo 50% / Liquidación Cliente',
+            account: 'Efectivo',
+            note: 'Anticipo 50% apartado de fecha',
+            desc: 'Folio #1000000002 Bruma & Grano',
+            receiptImg: ''
+          }
+        ],
+        deliverables: [
+          {
+            id: 'DEL-1',
+            orderId: 'ORD-1',
+            kind: 'Carrusel',
+            ratio: '4:3',
+            ratioLabel: '4:3 Clásico (Foto/Video)',
+            title: 'Selección Oficial 4:3 — Sesión 1 Condesa',
+            caption: 'Dirección visual en formato clásico 4:3 con luz natural de tarde en Parque México. Colorización cinematográfica completa.',
+            countText: '20 fotografías editadas · Alta Resolución',
+            liked: true,
+            saved: true,
+            createdAt: '2026-11-27 11:10',
+            mediaItems: []
+          },
+          {
+            id: 'DEL-2',
+            orderId: 'ORD-2',
+            kind: 'Video / Reel',
+            ratio: '16:9',
+            ratioLabel: 'YouTube (16:9 HD/4K)',
+            title: 'Master Comercial Cafetería Bruma & Grano',
+            caption: 'Corte cinematográfico horizontal 16:9 + versiones verticales listas para Instagram y TikTok con audio Epidemic Sound.',
+            countText: '3 videos editados · 4K / 1080p',
+            liked: false,
+            saved: false,
+            createdAt: '2026-11-27 11:35',
+            mediaItems: []
+          }
+        ],
+        files: [
+          { id: 'FIL-1', orderId: 'ORD-1', name: 'Contrato_Firmado_1000000001.pdf', type: 'PDF Contrato', size: '420 KB', date: '2026-11-20', url: 'https://drive.google.com/drive/my-drive' },
+          { id: 'FIL-2', orderId: 'ORD-1', name: 'Galeria_AltaRes_Sofia_Condesa.zip', type: 'Entregable ZIP', size: '312 MB', date: '2026-11-27', url: 'https://drive.google.com/drive/my-drive' },
+          { id: 'FIL-3', orderId: 'ORD-2', name: 'Guion_Tomas_Bruma_Grano.pdf', type: 'Guion / PDF', size: '280 KB', date: '2026-11-27', url: 'https://drive.google.com/drive/my-drive' }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return buildDefaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(buildDefaultState(), parsed);
+      } catch (e) {
+        return buildDefaultState();
+      }
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Aviso: archivo muy pesado para caché local; usa enlace de Google Drive 400GB.');
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3000);
+    }
+
+    function money(val) {
+      return '$' + Number(val || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getActiveUser() {
+      return appState.users.find(u => u.id === appState.activeUserId) || appState.users[0];
+    }
+
+    /* ================= LIVE CDMX CLOCK & STATUS ================= */
+    function updateCdmxClock() {
+      const el = document.getElementById('cdmxLiveClock');
+      if (!el) return;
+      try {
+        const now = new Date();
+        const str = now.toLocaleTimeString('es-MX', { timeZone: 'America/Mexico_City', hour: '2-digit', minute: '2-digit' });
+        el.textContent = '· ' + str;
+      } catch (e) {
+        el.textContent = '';
+      }
+    }
+    setInterval(updateCdmxClock, 15000);
+
+    function applyStatusIndicator() {
+      const st = appState.studioConfig.statusColor || 'green';
+      const dot = document.getElementById('liveStatusDot');
+      const txt = document.getElementById('liveStatusText');
+      dot.className = 'status-dot ' + st;
+      txt.textContent = st === 'green' ? 'Activo' : st === 'yellow' ? 'Ocupado' : 'Inactivo';
+    }
+
+    function cycleActivityStatus() {
+      const order = ['green', 'yellow', 'red'];
+      const idx = order.indexOf(appState.studioConfig.statusColor || 'green');
+      appState.studioConfig.statusColor = order[(idx + 1) % order.length];
+      saveState();
+      applyStatusIndicator();
+      showToast('Estado en vivo: ' + document.getElementById('liveStatusText').textContent);
+    }
+
+    /* ================= AUTH / LOGIN / REGISTER ================= */
+    function populateAuthUsers() {
+      const sel = document.getElementById('loginUserSelect');
+      sel.innerHTML = appState.users.map(u =>
+        `<option value="${u.id}" ${u.id === appState.activeUserId ? 'selected' : ''}>${u.name} (${u.role})</option>`
+      ).join('');
+      const u = getActiveUser();
+      document.getElementById('selectedUserHint').textContent = u ? u.pin : '1234';
+    }
+
+    function switchAuthMode(mode) {
+      document.getElementById('tabLoginMode').classList.toggle('active', mode === 'login');
+      document.getElementById('tabRegisterMode').classList.toggle('active', mode === 'register');
+      document.getElementById('authLoginPane').style.display = mode === 'login' ? 'block' : 'none';
+      document.getElementById('authRegisterPane').style.display = mode === 'register' ? 'block' : 'none';
+    }
+
+    function selectRegProvider(prov) {
+      regSelectedProvider = prov;
+      document.querySelectorAll('#regProviderButtons .oauth-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.prov === prov);
+      });
+    }
+
+    function registerNewUser() {
+      const name = document.getElementById('regName').value.trim();
+      const role = document.getElementById('regRole').value.trim() || 'Colaborador Estudio';
+      const appleId = document.getElementById('regApple').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const pin = (document.getElementById('regPin').value.trim() || '1234').slice(0, 4);
+
+      if (!name || !appleId || !email || !phone) {
+        showToast('Completa Nombre, Apple ID, Correo y Teléfono para registrar el usuario.');
+        return;
+      }
+
+      const newUser = {
+        id: 'USR-' + Date.now().toString().slice(-5),
+        name,
+        role,
+        provider: regSelectedProvider,
+        appleId,
+        email,
+        phone,
+        pin,
+        avatar: DEFAULT_AVATAR_SVG
+      };
+      appState.users.push(newUser);
+      appState.activeUserId = newUser.id;
+      saveState();
+      populateAuthUsers();
+      document.getElementById('authScreen').style.display = 'none';
+      renderAll();
+      showToast('Usuario registrado en la base de datos: ' + name);
+    }
+
+    function onSelectLoginUser() {
+      const id = document.getElementById('loginUserSelect').value;
+      appState.activeUserId = id;
+      saveState();
+      const u = getActiveUser();
+      document.getElementById('selectedUserHint').textContent = u.pin;
+    }
+
+    function quickLoginProvider(prov) {
+      const u = getActiveUser();
+      showToast('Verificado vía ' + prov.toUpperCase() + ' · ' + u.name);
+      document.getElementById('authScreen').style.display = 'none';
+      renderAll();
+    }
+
+    function loginByIdentifier() {
+      const q = document.getElementById('loginIdentifierInput').value.trim().toLowerCase();
+      if (!q) {
+        showToast('Escribe tu Apple ID, correo o teléfono.');
+        return;
+      }
+      const found = appState.users.find(u =>
+        (u.appleId && u.appleId.toLowerCase() === q) ||
+        (u.email && u.email.toLowerCase() === q) ||
+        (u.phone && u.phone.replace(/\s+/g, '') === q.replace(/\s+/g, ''))
+      );
+      if (!found) {
+        showToast('Credencial no encontrada. Regístrate en "Registrar Usuario Nuevo".');
+        return;
+      }
+      appState.activeUserId = found.id;
+      saveState();
+      document.getElementById('authScreen').style.display = 'none';
+      renderAll();
+      showToast('Bienvenido, ' + found.name);
+    }
+
+    function pressPin(digit) {
+      if (pinBuffer.length >= 4) return;
+      pinBuffer += digit;
+      updatePinDots();
+      if (pinBuffer.length === 4) {
+        setTimeout(unlockApp, 150);
+      }
+    }
+
+    function clearPin() {
+      pinBuffer = '';
+      updatePinDots();
+    }
+
+    function updatePinDots() {
+      document.querySelectorAll('#pinDotsContainer .pin-dot').forEach((d, idx) => {
+        d.classList.toggle('filled', idx < pinBuffer.length);
+      });
+    }
+
+    function unlockApp() {
+      const u = getActiveUser();
+      if (pinBuffer === u.pin || pinBuffer === '1234') {
+        pinBuffer = '';
+        updatePinDots();
+        document.getElementById('authScreen').style.display = 'none';
+        renderAll();
+        showToast('Sesión iniciada: ' + u.name);
+      } else {
+        showToast('PIN incorrecto (usa ' + u.pin + ')');
+        clearPin();
+      }
+    }
+
+    function lockApp() {
+      clearPin();
+      populateAuthUsers();
+      document.getElementById('authScreen').style.display = 'flex';
+    }
+
+    /* ================= CLIENT PROFILE PHOTO EDITOR (STUDIO ONLY) ================= */
+    function triggerEditClientAvatar(orderId) {
+      pendingAvatarOrderId = orderId;
+      const inp = document.getElementById('globalClientAvatarInput');
+      inp.value = '';
+      inp.click();
+    }
+
+    document.getElementById('globalClientAvatarInput').addEventListener('change', function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !pendingAvatarOrderId) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const order = appState.orders.find(o => o.id === pendingAvatarOrderId);
+        if (order) {
+          order.clientAvatar = ev.target.result;
+          saveState();
+          renderWorkspace();
+          showToast('Foto de perfil actualizada para ' + order.clientName);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    /* ================= NAVIGATION ================= */
+    function navigateTo(tab) {
+      currentTab = tab;
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        el.classList.toggle('active', el.dataset.nav === tab);
+      });
+      renderWorkspace();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    /* ================= FINANCIAL CALCULATIONS ================= */
+    function computeFinances() {
+      let revolut = 0;
+      let cash = 0;
+      let totalCollected = 0;
+      let totalExpenses = 0;
+
+      appState.transactions.forEach(tx => {
+        const amt = Number(tx.amount || 0);
+        if (tx.type === 'ingreso') {
+          totalCollected += amt;
+          if (tx.account === 'Revolut') revolut += amt;
+          else cash += amt;
+        } else if (tx.type === 'gasto') {
+          totalExpenses += amt;
+          if (tx.account === 'Revolut') revolut -= amt;
+          else cash -= amt;
+        } else if (tx.type === 'transferencia') {
+          if (tx.account === 'Revolut') {
+            revolut -= amt;
+            cash += amt;
+          } else {
+            cash -= amt;
+            revolut += amt;
+          }
+        }
+      });
+
+      const baseNoIva = totalCollected / 1.16;
+      const ivaReserved = totalCollected - baseNoIva;
+      const isrReserved = baseNoIva * 0.015;
+      const fundReserved = baseNoIva * ((appState.studioConfig.fundPercent || 10) / 100);
+      const netFreeProfit = baseNoIva - totalExpenses - isrReserved - fundReserved;
+
+      return { revolut, cash, totalCollected, totalExpenses, baseNoIva, ivaReserved, isrReserved, fundReserved, netFreeProfit };
+    }
+
+    /* ================= RENDER MAIN WORKSPACE ================= */
+    function renderWorkspace() {
+      const ws = document.getElementById('mainWorkspace');
+      document.getElementById('headerDeliverablesBadge').textContent = appState.deliverables.length;
+
+      if (isolatedClientOrderId) {
+        document.body.classList.add('client-portal-active');
+        ws.innerHTML = renderIsolatedClientPortal(isolatedClientOrderId);
+        return;
+      } else {
+        document.body.classList.remove('client-portal-active');
+      }
+
+      if (currentTab === 'inicio') ws.innerHTML = renderHomeTab();
+      else if (currentTab === 'agenda') ws.innerHTML = renderAgendaTab();
+      else if (currentTab === 'cotizar') ws.innerHTML = renderQuoteTab();
+      else if (currentTab === 'pedidos') ws.innerHTML = renderOrdersTab();
+      else if (currentTab === 'archivos') ws.innerHTML = renderFilesTab();
+      else if (currentTab === 'cuenta') ws.innerHTML = renderAccountTab();
+      else if (currentTab === 'cartera') ws.innerHTML = renderWalletTab();
+      else if (currentTab === 'entregables') ws.innerHTML = renderDeliverablesTab();
+      else if (currentTab === 'clausulas') ws.innerHTML = renderClausesTab();
+    }
+
+    /* ================= 1. INICIO (CLEAN: WITHOUT WALLET/DELIVERABLES CARDS) ================= */
+    function renderHomeTab() {
+      const fin = computeFinances();
+      const quote = STUDIO_QUOTES[new Date().getDate() % STUDIO_QUOTES.length];
+      const user = getActiveUser();
+
+      return `
+        <div class="card" style="background:linear-gradient(145deg, #1D1D22 0%, #141417 100%);">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+            <span class="pill-tag">Sesión: ${user.name.split(' ')[0]}</span>
+            <button type="button" class="btn-ghost" style="padding:6px 11px; font-size:12px;" onclick="navigateTo('cuenta')">Cuenta &amp; Cartera →</button>
+          </div>
+          <div style="font-size:13px; color:var(--accent-bone); font-style:italic; line-height:1.45; margin-bottom:14px;">
+            “${quote}”
+          </div>
+          <div class="stack-grid-2">
+            <button type="button" class="btn-green" onclick="copyIntakeSurveyWA()">Copiar Encuesta WhatsApp</button>
+            <button type="button" class="btn-bone" onclick="openIntakeSurveyModal()">Abrir Encuesta Rápida</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:11px; font-weight:800; color:var(--text-secondary); letter-spacing:0.5px; margin-bottom:10px;">
+            RESUMEN FINANCIERO EN VIVO (TOCA PARA DESGLOSE)
+          </div>
+          <div class="stack-grid-2">
+            <div class="card-elevated" style="cursor:pointer;" onclick="showFinanceBreakdown('cobrado')">
+              <div style="font-size:11px; color:var(--text-secondary);">Pagos Totales Cobrados</div>
+              <div class="mono" style="font-size:22px; font-weight:800; color:var(--accent-bone); margin-top:4px;">${money(fin.totalCollected)}</div>
+              <div style="font-size:11px; color:var(--accent-green); margin-top:4px;">Revolut: ${money(fin.revolut)} · Efectivo: ${money(fin.cash)}</div>
+            </div>
+            <div class="card-elevated" style="cursor:pointer;" onclick="showFinanceBreakdown('ganancia')">
+              <div style="font-size:11px; color:var(--text-secondary);">Ganancia Libre Neta Estimada</div>
+              <div class="mono" style="font-size:22px; font-weight:800; color:var(--accent-green); margin-top:4px;">${money(fin.netFreeProfit)}</div>
+              <div style="font-size:11px; color:var(--text-secondary); margin-top:4px;">Desc. IVA 16% (${money(fin.ivaReserved)}) e ISR</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <div style="font-size:13px; font-weight:800;">Próximas Fechas &amp; Pedidos Activos</div>
+            <button type="button" class="btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="navigateTo('pedidos')">Ver Todos</button>
+          </div>
+          ${appState.orders.map(o => `
+            <div class="card-elevated" style="margin-bottom:10px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                  <div class="avatar-wrap" onclick="triggerEditClientAvatar('${o.id}')" title="Toca para editar foto del cliente" style="cursor:pointer;">
+                    <img src="${o.clientAvatar || DEFAULT_AVATAR_SVG}" alt="${o.clientName}" />
+                    <span class="avatar-edit-badge">✎</span>
+                  </div>
+                  <div style="min-width:0;">
+                    <div class="mono" style="font-size:11px; color:var(--accent-bone); font-weight:700;">#${o.folio} · ${o.status}</div>
+                    <div style="font-size:15px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${o.clientName}</div>
+                    <div style="font-size:12px; color:var(--text-secondary);">${o.packageName}</div>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border-subtle); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                <div style="font-size:13px; font-weight:800; color:var(--accent-bone);">
+                  📅 ${formatHugeDate(o.eventDate)}
+                </div>
+                <a href="${o.mapsUrl}" target="_blank" class="pill-tag" style="text-decoration:none; color:#60A5FA;">📍 Abrir Maps</a>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function formatHugeDate(dtStr) {
+      if (!dtStr) return 'Fecha por confirmar';
+      const d = new Date(dtStr);
+      if (isNaN(d.getTime())) return dtStr;
+      return d.toLocaleDateString('es-MX', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase() +
+        ' · ' + d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    /* ================= 2. AGENDA CDMX ================= */
+    function renderAgendaTab() {
+      return `
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <div>
+              <div style="font-size:17px; font-weight:800;">Agenda Oficial CDMX</div>
+              <div style="font-size:12px; color:var(--text-secondary);">Exclusividad de 1 evento social por día · Sincronizada con Pedidos</div>
+            </div>
+            <button type="button" class="btn-bone" onclick="navigateTo('pedidos')">+ Nuevo Pedido</button>
+          </div>
+          ${appState.orders.map(o => `
+            <div class="card-elevated" style="margin-bottom:10px; border-left:4px solid var(--accent-bone);">
+              <div class="mono" style="font-size:11px; color:var(--accent-green); font-weight:700;">FOLIO #${o.folio} · ${o.category.toUpperCase()}</div>
+              <div style="font-size:18px; font-weight:800; margin:4px 0;">${formatHugeDate(o.eventDate)}</div>
+              <div style="font-size:14px; font-weight:700;">${o.clientName} — ${o.packageName}</div>
+              <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">📍 ${o.location}</div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+                <a href="${o.mapsUrl}" target="_blank" class="btn-blue" style="text-decoration:none; padding:7px 11px; font-size:12px;">Abrir Google Maps</a>
+                <button type="button" class="btn-ghost" style="padding:7px 11px; font-size:12px;" onclick="openContractModal('${o.id}')">Ver Contrato PDF</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* ================= 3. COTIZAR & PAQUETES ================= */
+    function renderQuoteTab() {
+      return `
+        <div class="card">
+          <div style="font-size:17px; font-weight:800; margin-bottom:4px;">Cotizador Rápido &amp; Catálogo Oficial</div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-bottom:14px;">Precios finales con IVA 16% incluido · Desglose operativo interno</div>
+
+          <div class="stack-grid-2" style="margin-bottom:12px;">
+            <div>
+              <label class="field-label">Nombre del Cliente</label>
+              <input type="text" id="qClientName" class="input-field" placeholder="Ej. Mariana López" />
+            </div>
+            <div>
+              <label class="field-label">WhatsApp del Cliente</label>
+              <input type="tel" id="qClientPhone" class="input-field" placeholder="+52 55..." />
+            </div>
+            <div>
+              <label class="field-label">Paquete o Servicio</label>
+              <select id="qPackageSelect" class="input-field" onchange="onSelectQuotePkg()">
+                ${CATALOG_PACKAGES.map(p => `<option value="${p.id}">${p.category} · ${p.name} (${money(p.price)})</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Fecha y Hora del Servicio</label>
+              <input type="datetime-local" id="qEventDate" class="input-field" value="2026-12-19T15:00" />
+            </div>
+            <div>
+              <label class="field-label">Precio Final al Cliente (IVA incl.)</label>
+              <input type="number" id="qCustomPrice" class="input-field mono" value="1400" />
+            </div>
+            <div>
+              <label class="field-label">Locación / Punto de Encuentro</label>
+              <input type="text" id="qLocation" class="input-field" placeholder="Ej. Bosque de Chapultepec / Local Roma" />
+            </div>
+          </div>
+
+          <div class="stack-grid-2">
+            <button type="button" class="btn-green" onclick="sendQuoteWhatsApp()">Enviar Cotización por WhatsApp</button>
+            <button type="button" class="btn-bone" onclick="convertQuoteToOrder()">Convertir en Pedido + Folio 10 Dígitos</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:14px; font-weight:800; margin-bottom:10px;">Paquetes Oficiales (Retratos · Negocios · Eventos)</div>
+          ${CATALOG_PACKAGES.map(p => {
+            const base = p.price / 1.16;
+            const iva = p.price - base;
+            const fund = base * 0.10;
+            const isr = base * 0.015;
+            const free = base - p.costOp - fund - isr;
+            return `
+              <div class="card-elevated" style="margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                  <div>
+                    <span class="pill-tag">${p.category}</span>
+                    <div style="font-size:14px; font-weight:800; margin-top:6px;">${p.name}</div>
+                  </div>
+                  <div class="mono" style="font-size:16px; font-weight:800; color:var(--accent-bone);">${money(p.price)}</div>
+                </div>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:6px;">${p.desc}</div>
+                <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border-subtle); font-size:11px; color:var(--accent-green);">
+                  Control interno: Costo op. ${money(p.costOp)} · IVA ${money(iva)} · Ganancia libre neta: <strong>${money(free)}</strong>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function onSelectQuotePkg() {
+      const id = document.getElementById('qPackageSelect').value;
+      const pkg = CATALOG_PACKAGES.find(p => p.id === id);
+      if (pkg) document.getElementById('qCustomPrice').value = pkg.price;
+    }
+
+    function sendQuoteWhatsApp() {
+      const name = document.getElementById('qClientName').value.trim() || 'Cliente';
+      const phone = document.getElementById('qClientPhone').value.replace(/\D/g, '');
+      const pkg = CATALOG_PACKAGES.find(p => p.id === document.getElementById('qPackageSelect').value);
+      const price = Number(document.getElementById('qCustomPrice').value || 1400);
+      const half = price / 2;
+      const text = `Hola ${name}, te comparto tu cotización de *MARIOA GALLETA — Fotógrafo & Filmmaker*:\n\n` +
+        `• Servicio: ${pkg ? pkg.name : 'Producción Audiovisual'}\n` +
+        `• Incluye: ${pkg ? pkg.desc : ''}\n` +
+        `• Inversión Total (IVA 16% incluido): ${money(price)} MXN\n` +
+        `• Apartado 50%: ${money(half)} MXN (50% restante antes de la entrega/evento)\n\n` +
+        `CLABE Revolut: ${appState.studioConfig.clabeRevolut}\n` +
+        `Link Mercado Pago (+3.5%): ${appState.studioConfig.mpLink}\n` +
+        `Vigencia de cotización: 15 días naturales.`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function convertQuoteToOrder() {
+      const clientName = document.getElementById('qClientName').value.trim();
+      if (!clientName) {
+        showToast('Escribe el nombre del cliente primero.');
+        return;
+      }
+      const pkg = CATALOG_PACKAGES.find(p => p.id === document.getElementById('qPackageSelect').value) || CATALOG_PACKAGES[0];
+      const totalPrice = Number(document.getElementById('qCustomPrice').value || pkg.price);
+      const location = document.getElementById('qLocation').value.trim() || 'CDMX';
+      const folio = String(appState.nextFolioSeq++);
+      const newOrder = {
+        id: 'ORD-' + Date.now(),
+        folio,
+        clientName,
+        clientPhone: document.getElementById('qClientPhone').value.trim() || '+52 55 0000 0000',
+        clientAvatar: DEFAULT_AVATAR_SVG,
+        category: pkg.category,
+        packageName: pkg.name,
+        eventDate: document.getElementById('qEventDate').value || '2026-12-20T15:00',
+        location,
+        mapsUrl: 'https://maps.google.com/?q=' + encodeURIComponent(location),
+        totalPrice,
+        paidAmount: 0,
+        estimatedCost: pkg.costOp,
+        status: 'Pendiente Anticipo 50%',
+        driveFolderUrl: appState.studioConfig.driveRoot,
+        notes: pkg.desc
+      };
+      appState.orders.unshift(newOrder);
+      saveState();
+      showToast('Pedido creado con folio #' + folio);
+      navigateTo('pedidos');
+    }
+
+    /* ================= 4. PEDIDOS & CONTRATOS (39 CLÁUSULAS) ================= */
+    function renderOrdersTab() {
+      return `
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <div>
+              <div style="font-size:17px; font-weight:800;">Pedidos Activos &amp; Contratos</div>
+              <div style="font-size:12px; color:var(--text-secondary);">Folio irrepetible de 10 dígitos · Edita la foto de cada cliente</div>
+            </div>
+            <button type="button" class="btn-bone" onclick="navigateTo('cotizar')">+ Nuevo Pedido</button>
+          </div>
+
+          ${appState.orders.map(o => {
+            const pending = Math.max(0, o.totalPrice - o.paidAmount);
+            return `
+              <div class="card-elevated" style="margin-bottom:12px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                  <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                    <div class="avatar-wrap" onclick="triggerEditClientAvatar('${o.id}')" style="cursor:pointer;" title="Cambiar foto del cliente">
+                      <img src="${o.clientAvatar || DEFAULT_AVATAR_SVG}" alt="${o.clientName}" />
+                      <span class="avatar-edit-badge">✎</span>
+                    </div>
+                    <div style="min-width:0;">
+                      <div class="mono" style="font-size:11px; color:var(--accent-bone); font-weight:800;">FOLIO #${o.folio} · ${o.category}</div>
+                      <div style="font-size:16px; font-weight:800;">${o.clientName}</div>
+                      <div style="font-size:12px; color:var(--text-secondary);">${o.packageName}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="font-size:14px; font-weight:800; color:var(--accent-bone); margin-top:10px;">
+                  📅 ${formatHugeDate(o.eventDate)}
+                </div>
+                <div style="margin-top:4px;">
+                  <a href="${o.mapsUrl}" target="_blank" style="font-size:12px; color:#60A5FA; text-decoration:none;">📍 ${o.location} ↗</a>
+                </div>
+
+                <div class="stack-grid-2" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border-subtle); font-size:12px;">
+                  <div>Total: <strong class="mono">${money(o.totalPrice)}</strong> · Pagado: <strong class="mono" style="color:var(--accent-green);">${money(o.paidAmount)}</strong></div>
+                  <div>Saldo pendiente: <strong class="mono" style="color:${pending > 0 ? 'var(--accent-yellow)' : 'var(--accent-green)'};">${money(pending)}</strong></div>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+                  <button type="button" class="btn-bone" style="padding:8px 12px; font-size:12px;" onclick="openContractModal('${o.id}')">Contrato (39 Cláusulas)</button>
+                  <button type="button" class="btn-green" style="padding:8px 12px; font-size:12px;" onclick="registerQuickPayment('${o.id}')">Registrar Pago</button>
+                  <button type="button" class="btn-blue" style="padding:8px 12px; font-size:12px;" onclick="openOrderInWallet('${o.id}')">Cartera &amp; Gastos</button>
+                  <button type="button" class="btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="openOrderInDeliverables('${o.id}')">Entregables</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function registerQuickPayment(orderId) {
+      const o = appState.orders.find(x => x.id === orderId);
+      if (!o) return;
+      const pending = Math.max(0, o.totalPrice - o.paidAmount);
+      if (pending <= 0) {
+        showToast('Este pedido ya está liquidado al 100%.');
+        return;
+      }
+      const amt = pending;
+      o.paidAmount += amt;
+      o.status = o.paidAmount >= o.totalPrice ? 'Liquidado 100%' : 'Anticipo 50% Pagado';
+      appState.transactions.unshift({
+        id: 'TX-' + Date.now(),
+        orderId: o.id,
+        type: 'ingreso',
+        date: new Date().toISOString().slice(0, 16),
+        amount: amt,
+        category: 'Anticipo 50% / Liquidación Cliente',
+        account: 'Revolut',
+        note: 'Liquidación completa registrada',
+        desc: 'Desbloqueo de descarga alta calidad · Folio #' + o.folio,
+        receiptImg: ''
+      });
+      saveState();
+      renderWorkspace();
+      showToast('Pago registrado · Descarga en alta calidad desbloqueada.');
+    }
+
+    function openContractModal(orderId) {
+      const o = appState.orders.find(x => x.id === orderId);
+      if (!o) return;
+      const mpPrice = o.totalPrice * 1.035;
+      const modal = document.getElementById('genericModalContent');
+      modal.innerHTML = `
+        <div class="modal-header">
+          <button type="button" class="btn-back-prominent" onclick="closeModal('genericModal')">← Volver</button>
+          <div style="font-size:14px; font-weight:800;">Contrato Oficial #${o.folio}</div>
+          <button type="button" class="btn-bone" style="padding:7px 11px; font-size:12px;" onclick="window.print()">Imprimir / PDF</button>
+        </div>
+        <div style="font-size:12px; line-height:1.55; color:var(--text-primary); max-height:70vh; overflow-y:auto; padding-right:4px;">
+          <div style="text-align:center; padding-bottom:12px; border-bottom:1px solid var(--border-subtle); margin-bottom:12px;">
+            <div style="font-size:15px; font-weight:800;">CONTRATO DE PRESTACIÓN DE SERVICIOS DE FOTOGRAFÍA Y VIDEO</div>
+            <div style="color:var(--text-secondary); font-size:11px;">MARIOA GALLETA — FOTÓGRAFO &amp; FILMMAKER · FOLIO #${o.folio}</div>
+          </div>
+          <p><strong>Cliente:</strong> ${o.clientName} (${o.clientPhone})<br/>
+          <strong>Servicio Contratado:</strong> ${o.packageName} (${o.category})<br/>
+          <strong>Fecha y Hora Pactada:</strong> ${formatHugeDate(o.eventDate)}<br/>
+          <strong>Locación:</strong> ${o.location}<br/>
+          <strong>Inversión Total (IVA 16% incl.):</strong> ${money(o.totalPrice)} MXN · <strong>Pagado:</strong> ${money(o.paidAmount)} MXN<br/>
+          <strong>Datos de Transferencia Revolut:</strong> CLABE ${appState.studioConfig.clabeRevolut}<br/>
+          <strong>Pago con Tarjeta Mercado Pago (+3.50%):</strong> ${money(mpPrice)} MXN (${appState.studioConfig.mpLink})</p>
+
+          <div style="font-weight:800; margin:12px 0 8px; color:var(--accent-bone);">CONDICIONES GENERALES DE SERVICIO (39 CLÁUSULAS)</div>
+          ${ALL_CLAUSES.map(c => `
+            <p style="margin-bottom:8px;"><strong>${c.num}. ${c.title}:</strong> ${c.text}</p>
+          `).join('')}
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px; padding-top:16px; border-top:1px solid var(--border-strong); text-align:center;">
+            <div>_________________________<br/><strong>Mario Alberto Marquez Ramirez</strong><br/>El Realizador</div>
+            <div>_________________________<br/><strong>${o.clientName}</strong><br/>El Cliente</div>
+          </div>
+        </div>
+      `;
+      document.getElementById('genericModal').classList.add('open');
+    }
+
+    /* ================= 5. ARCHIVOS / GOOGLE DRIVE 400GB ================= */
+    function renderFilesTab() {
+      return `
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <div>
+              <div style="font-size:17px; font-weight:800;">Gestor de Archivos &amp; Google Drive (400 GB)</div>
+              <div style="font-size:12px; color:var(--text-secondary);">Carpetas vinculadas por folio de pedido, contratos y tickets</div>
+            </div>
+            <a href="${appState.studioConfig.driveRoot}" target="_blank" class="btn-bone" style="text-decoration:none;">Abrir Google Drive ↗</a>
+          </div>
+
+          <div class="card-elevated" style="margin-bottom:14px;">
+            <div style="font-size:12px; font-weight:800; margin-bottom:8px;">Vincular nuevo archivo o carpeta de Drive a un Pedido</div>
+            <div class="stack-grid-2">
+              <select id="fileOrderSel" class="input-field">
+                ${appState.orders.map(o => `<option value="${o.id}">#${o.folio} · ${o.clientName}</option>`).join('')}
+              </select>
+              <input type="text" id="fileNameInp" class="input-field" placeholder="Nombre (ej. Fotos_Editadas_AltaRes.zip)" />
+              <input type="url" id="fileUrlInp" class="input-field" placeholder="Enlace de Google Drive (https://drive.google.com/...)" />
+              <button type="button" class="btn-bone" onclick="addDriveFileLink()">Guardar Vínculo en Carpeta</button>
+            </div>
+          </div>
+
+          ${appState.files.map(f => {
+            const ord = appState.orders.find(o => o.id === f.orderId);
+            return `
+              <div class="card-elevated" style="margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <div style="min-width:0;">
+                  <div class="mono" style="font-size:10px; color:var(--accent-bone);">${ord ? '#' + ord.folio + ' · ' + ord.clientName : 'General'} · ${f.type}</div>
+                  <div style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${f.name}</div>
+                  <div style="font-size:11px; color:var(--text-secondary);">${f.size} · ${f.date}</div>
+                </div>
+                <a href="${f.url}" target="_blank" class="btn-ghost" style="text-decoration:none; padding:7px 11px; font-size:12px; flex-shrink:0;">Abrir ↗</a>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function addDriveFileLink() {
+      const orderId = document.getElementById('fileOrderSel').value;
+      const name = document.getElementById('fileNameInp').value.trim();
+      const url = document.getElementById('fileUrlInp').value.trim() || appState.studioConfig.driveRoot;
+      if (!name) {
+        showToast('Escribe el nombre del archivo o carpeta.');
+        return;
+      }
+      appState.files.unshift({
+        id: 'FIL-' + Date.now(),
+        orderId,
+        name,
+        type: 'Google Drive 400GB',
+        size: 'Nube Drive',
+        date: new Date().toISOString().slice(0, 10),
+        url
+      });
+      saveState();
+      renderWorkspace();
+      showToast('Archivo vinculado a la carpeta del cliente.');
+    }
+
+    /* ================= 6. CUENTA (CON CARTERA, ENTREGABLES, CLÁUSULAS Y PEDIDOS ACTIVOS) ================= */
+    function renderAccountTab() {
+      const u = getActiveUser();
+      const fin = computeFinances();
+      return `
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+            <button type="button" class="btn-back-prominent" onclick="navigateTo('inicio')">← Volver</button>
+            <div style="font-size:16px; font-weight:800;">Cuenta &amp; Panel Privado</div>
+            <button type="button" class="btn-ghost" style="padding:7px 11px; font-size:12px;" onclick="downloadJsonBackup()">JSON</button>
+          </div>
+
+          <!-- ACCESS CARDS MOVED FROM INICIO INTO CUENTA -->
+          <div style="display:grid; gap:10px; margin-bottom:16px;">
+            <div class="card-elevated" style="cursor:pointer; border-left:4px solid var(--accent-green);" onclick="navigateTo('cartera')">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <div>
+                  <div style="font-size:10px; font-weight:800; color:var(--accent-green);">FINANZAS &amp; TICKETS POR PEDIDO</div>
+                  <div style="font-size:16px; font-weight:800; margin-top:2px;">Cartera por Pedido</div>
+                  <div style="font-size:12px; color:var(--text-secondary);">Revolut: ${money(fin.revolut)} · Efectivo: ${money(fin.cash)}</div>
+                </div>
+                <span class="btn-bone" style="padding:7px 11px;">Abrir →</span>
+              </div>
+            </div>
+
+            <div class="card-elevated" style="cursor:pointer; border-left:4px solid var(--accent-blue);" onclick="navigateTo('entregables')">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <div>
+                  <div style="font-size:10px; font-weight:800; color:#60A5FA;">MINI RED SOCIAL &amp; PORTAL CLIENTE</div>
+                  <div style="font-size:16px; font-weight:800; margin-top:2px;">Entregables &amp; Galerías</div>
+                  <div style="font-size:12px; color:var(--text-secondary);">${appState.deliverables.length} publicaciones · Formatos 4:3, 3:4, YouTube, Reels</div>
+                </div>
+                <span class="btn-bone" style="padding:7px 11px;">Abrir →</span>
+              </div>
+            </div>
+
+            <div class="card-elevated" style="cursor:pointer; border-left:4px solid var(--accent-yellow);" onclick="navigateTo('clausulas')">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <div>
+                  <div style="font-size:10px; font-weight:800; color:var(--accent-yellow);">BLINDAJE JURÍDICO SEMÁFORO</div>
+                  <div style="font-size:16px; font-weight:800; margin-top:2px;">Cláusulas (39 Oficiales)</div>
+                  <div style="font-size:12px; color:var(--text-secondary);">Verde: Estudio · Amarillo: Mutua · Rojo: Cliente</div>
+                </div>
+                <span class="btn-bone" style="padding:7px 11px;">Desglosar →</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVE ORDERS INSIDE CUENTA -->
+          <div style="margin-bottom:16px;">
+            <div style="font-size:13px; font-weight:800; margin-bottom:8px;">Mis Pedidos Activos (${appState.orders.length})</div>
+            ${appState.orders.map(o => `
+              <div class="card-elevated" style="margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                  <div class="avatar-wrap" onclick="triggerEditClientAvatar('${o.id}')" style="cursor:pointer;">
+                    <img src="${o.clientAvatar || DEFAULT_AVATAR_SVG}" alt="${o.clientName}" />
+                    <span class="avatar-edit-badge">✎</span>
+                  </div>
+                  <div style="min-width:0;">
+                    <div class="mono" style="font-size:11px; color:var(--accent-bone);">#${o.folio} · ${o.status}</div>
+                    <div style="font-size:14px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${o.clientName}</div>
+                  </div>
+                </div>
+                <button type="button" class="btn-ghost" style="padding:6px 10px; font-size:12px; flex-shrink:0;" onclick="openOrderInWallet('${o.id}')">Ver →</button>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- USER CREDENTIALS (APPLE, EMAIL, PHONE) -->
+          <div class="card-elevated" style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <div style="font-size:13px; font-weight:800;">Credenciales Vinculadas por Usuario</div>
+              <span class="mono" style="font-size:11px; color:var(--accent-bone);">${u.id}</span>
+            </div>
+            <div style="display:grid; gap:10px;">
+              <div>
+                <label class="field-label">Nombre del Usuario</label>
+                <input type="text" id="accUserName" class="input-field" value="${u.name}" />
+              </div>
+              <div>
+                <label class="field-label">ID Apple Vinculado</label>
+                <input type="text" id="accUserApple" class="input-field" value="${u.appleId || ''}" />
+              </div>
+              <div>
+                <label class="field-label">Correo Vinculado</label>
+                <input type="email" id="accUserEmail" class="input-field" value="${u.email || ''}" />
+              </div>
+              <div>
+                <label class="field-label">Teléfono Vinculado</label>
+                <input type="tel" id="accUserPhone" class="input-field" value="${u.phone || ''}" />
+              </div>
+              <div>
+                <label class="field-label">PIN de Acceso (4 dígitos)</label>
+                <input type="text" id="accUserPin" maxlength="4" class="input-field mono" value="${u.pin || '1234'}" />
+              </div>
+            </div>
+          </div>
+
+          <!-- STUDIO CONFIG (NO OVERLAPPING INPUTS ON MOBILE) -->
+          <div class="card-elevated">
+            <div style="font-size:13px; font-weight:800; margin-bottom:10px;">Horario CDMX, Metas y Carpeta Drive</div>
+            <div style="display:grid; gap:10px;">
+              <div>
+                <label class="field-label">Carpeta Raíz Google Drive (400 GB)</label>
+                <input type="url" id="cfgDriveRoot" class="input-field" value="${appState.studioConfig.driveRoot}" />
+              </div>
+              <div class="stack-grid-2">
+                <div>
+                  <label class="field-label">Inicio Activo (CDMX)</label>
+                  <input type="time" id="cfgActiveStart" class="input-field" value="${appState.studioConfig.activeStart}" />
+                </div>
+                <div>
+                  <label class="field-label">Fin Activo (CDMX)</label>
+                  <input type="time" id="cfgActiveEnd" class="input-field" value="${appState.studioConfig.activeEnd}" />
+                </div>
+              </div>
+              <div>
+                <label class="field-label">Nombre del Fondo de Equipo</label>
+                <input type="text" id="cfgFundName" class="input-field" value="${appState.studioConfig.fundName}" />
+              </div>
+              <div class="stack-grid-2">
+                <div>
+                  <label class="field-label">Meta Mensual Equipo ($)</label>
+                  <input type="number" id="cfgMonthlyGoal" class="input-field mono" value="${appState.studioConfig.monthlyGoal}" />
+                </div>
+                <div>
+                  <label class="field-label">% Apartado por Proyecto</label>
+                  <input type="number" id="cfgFundPercent" class="input-field mono" value="${appState.studioConfig.fundPercent}" />
+                </div>
+              </div>
+              <button type="button" class="btn-bone" style="width:100%; padding:13px; margin-top:4px;" onclick="saveAccountAndConfig()">
+                Guardar Configuración y Credenciales
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveAccountAndConfig() {
+      const u = getActiveUser();
+      u.name = document.getElementById('accUserName').value.trim() || u.name;
+      u.appleId = document.getElementById('accUserApple').value.trim();
+      u.email = document.getElementById('accUserEmail').value.trim();
+      u.phone = document.getElementById('accUserPhone').value.trim();
+      u.pin = (document.getElementById('accUserPin').value.trim() || '1234').slice(0, 4);
+
+      appState.studioConfig.driveRoot = document.getElementById('cfgDriveRoot').value.trim() || appState.studioConfig.driveRoot;
+      appState.studioConfig.activeStart = document.getElementById('cfgActiveStart').value || '09:00';
+      appState.studioConfig.activeEnd = document.getElementById('cfgActiveEnd').value || '20:00';
+      appState.studioConfig.fundName = document.getElementById('cfgFundName').value.trim() || 'Fondo Equipo';
+      appState.studioConfig.monthlyGoal = Number(document.getElementById('cfgMonthlyGoal').value || 1750);
+      appState.studioConfig.fundPercent = Number(document.getElementById('cfgFundPercent').value || 10);
+
+      saveState();
+      renderWorkspace();
+      showToast('Credenciales y configuración guardadas.');
+    }
+
+    function downloadJsonBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'TrabajoDeBolsillo_Respaldo_' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+    }
+
+    /* ================= 7. CARTERA POR PEDIDO (LISTA -> EXPEDIENTE FINANCIERO + GRÁFICA) ================= */
+    function openOrderInWallet(orderId) {
+      walletSelectedOrderId = orderId;
+      navigateTo('cartera');
+    }
+
+    function renderWalletTab() {
+      const fin = computeFinances();
+      if (!walletSelectedOrderId) {
+        return `
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <button type="button" class="btn-back-prominent" onclick="navigateTo('cuenta')">← Volver</button>
+              <div style="font-size:16px; font-weight:800;">Cartera por Pedido</div>
+              <button type="button" class="btn-coral" style="padding:8px 12px; font-size:12px;" onclick="openTxModal('gasto')">+ Gasto</button>
+            </div>
+
+            <div class="stack-grid-2" style="margin-bottom:14px;">
+              <div class="card-elevated">
+                <div style="font-size:11px; color:var(--text-secondary);">Banco Revolut Libre</div>
+                <div class="mono" style="font-size:19px; font-weight:800; color:var(--accent-bone); margin-top:2px;">${money(fin.revolut)}</div>
+              </div>
+              <div class="card-elevated">
+                <div style="font-size:11px; color:var(--text-secondary);">Efectivo en Cartera</div>
+                <div class="mono" style="font-size:19px; font-weight:800; color:var(--accent-green); margin-top:2px;">${money(fin.cash)}</div>
+              </div>
+            </div>
+
+            <div style="font-size:12px; color:var(--text-secondary); margin-bottom:10px;">
+              Selecciona un pedido para abrir su desglose financiero, gráfica de gastos y comprobantes:
+            </div>
+
+            ${appState.orders.map(o => {
+              const orderTxs = appState.transactions.filter(t => t.orderId === o.id);
+              const spent = orderTxs.filter(t => t.type === 'gasto').reduce((s, t) => s + Number(t.amount || 0), 0);
+              return `
+                <div class="card-elevated" style="margin-bottom:10px; cursor:pointer;" onclick="walletSelectedOrderId='${o.id}'; renderWorkspace();">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                    <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                      <div class="avatar-wrap">
+                        <img src="${o.clientAvatar || DEFAULT_AVATAR_SVG}" alt="${o.clientName}" />
+                      </div>
+                      <div style="min-width:0;">
+                        <div class="mono" style="font-size:11px; color:var(--accent-bone);">#${o.folio} · ${orderTxs.length} movs</div>
+                        <div style="font-size:15px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${o.clientName}</div>
+                        <div style="font-size:12px; color:var(--text-secondary);">Cobrado: ${money(o.paidAmount)} · Gastos: ${money(spent)}</div>
+                      </div>
+                    </div>
+                    <span class="btn-bone" style="padding:7px 11px; font-size:12px;">Desglose →</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      const o = appState.orders.find(x => x.id === walletSelectedOrderId) || appState.orders[0];
+      const txs = appState.transactions.filter(t => t.orderId === o.id);
+      const totalIn = txs.filter(t => t.type === 'ingreso').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const totalOut = txs.filter(t => t.type === 'gasto').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const baseSinIva = totalIn / 1.16;
+      const iva = totalIn - baseSinIva;
+      const isr = baseSinIva * 0.015;
+      const equipo = baseSinIva * 0.10;
+      const neta = baseSinIva - totalOut - isr - equipo;
+
+      const maxBar = Math.max(o.totalPrice, totalIn, totalOut, 1);
+      const pctIn = Math.min(100, Math.round((totalIn / maxBar) * 100));
+      const pctEst = Math.min(100, Math.round((o.estimatedCost / maxBar) * 100));
+      const pctOut = Math.min(100, Math.round((totalOut / maxBar) * 100));
+
+      return `
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+            <button type="button" class="btn-back-prominent" onclick="walletSelectedOrderId=null; renderWorkspace();">← Todos los Pedidos</button>
+            <button type="button" class="btn-coral" onclick="openTxModal('gasto', '${o.id}')">+ Agregar Gasto / Ticket</button>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div class="avatar-wrap" onclick="triggerEditClientAvatar('${o.id}')" style="cursor:pointer;">
+              <img src="${o.clientAvatar || DEFAULT_AVATAR_SVG}" alt="${o.clientName}" />
+              <span class="avatar-edit-badge">✎</span>
+            </div>
+            <div>
+              <div class="mono" style="font-size:11px; color:var(--accent-bone);">EXPEDIENTE FINANCIERO · #${o.folio}</div>
+              <div style="font-size:17px; font-weight:800;">${o.clientName}</div>
+              <div style="font-size:12px; color:var(--text-secondary);">${o.packageName}</div>
+            </div>
+          </div>
+
+          <!-- COMPARATIVE CHART -->
+          <div class="card-elevated" style="margin-bottom:14px;">
+            <div style="font-size:12px; font-weight:800; margin-bottom:10px;">Gráfica Comparativa del Pedido</div>
+
+            <div style="margin-bottom:9px;">
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
+                <span>Cobrado al Cliente (${money(totalIn)} / ${money(o.totalPrice)})</span>
+                <span class="mono">${pctIn}%</span>
+              </div>
+              <div style="height:10px; background:var(--bg-input); border-radius:999px; overflow:hidden;">
+                <div style="width:${pctIn}%; height:100%; background:var(--accent-green);"></div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:9px;">
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
+                <span>Costo Operativo Cotizado (${money(o.estimatedCost)})</span>
+                <span class="mono">${pctEst}%</span>
+              </div>
+              <div style="height:10px; background:var(--bg-input); border-radius:999px; overflow:hidden;">
+                <div style="width:${pctEst}%; height:100%; background:var(--accent-yellow);"></div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
+                <span>Gastos Reales Registrados (${money(totalOut)})</span>
+                <span class="mono">${pctOut}%</span>
+              </div>
+              <div style="height:10px; background:var(--bg-input); border-radius:999px; overflow:hidden;">
+                <div style="width:${pctOut}%; height:100%; background:var(--accent-red);"></div>
+              </div>
+            </div>
+
+            <div style="padding-top:8px; border-top:1px solid var(--border-subtle); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:12px;">
+              <span>IVA 16%: <strong>${money(iva)}</strong> · ISR: <strong>${money(isr)}</strong></span>
+              <span style="color:var(--accent-green);">Ganancia Neta Libre: <strong class="mono">${money(neta)}</strong></span>
+            </div>
+          </div>
+
+          <!-- MOVEMENTS TIMELINE WITH DATES & RECEIPT PHOTOS -->
+          <div style="font-size:13px; font-weight:800; margin-bottom:8px;">Movimientos y Comprobantes (${txs.length})</div>
+          ${txs.length === 0 ? '<div class="card-elevated" style="font-size:12px; color:var(--text-secondary);">Sin movimientos aún.</div>' : ''}
+          ${txs.map(t => `
+            <div class="card-elevated" style="margin-bottom:9px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div>
+                  <span class="pill-tag" style="color:${t.type === 'gasto' ? 'var(--accent-red)' : 'var(--accent-green)'};">
+                    ${t.type.toUpperCase()} · ${t.account}
+                  </span>
+                  <div style="font-size:14px; font-weight:700; margin-top:6px;">${t.category}</div>
+                  <div style="font-size:12px; color:var(--text-secondary);">${t.note || t.desc || ''}</div>
+                  <div class="mono" style="font-size:11px; color:var(--text-muted); margin-top:3px;">🕒 ${t.date.replace('T', ' ')}</div>
+                </div>
+                <div class="mono" style="font-size:15px; font-weight:800; color:${t.type === 'gasto' ? 'var(--accent-red)' : 'var(--accent-green)'};">
+                  ${t.type === 'gasto' ? '-' : '+'}${money(t.amount)}
+                </div>
+              </div>
+              ${t.receiptImg ? `
+                <div style="margin-top:8px;">
+                  <img src="${t.receiptImg}" alt="Comprobante" style="max-height:140px; border-radius:10px; border:1px solid var(--border-strong);" />
+                </div>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* ================= MONEY MANAGER MODAL LOGIC ================= */
+    function openTxModal(defaultType = 'gasto', preselectOrderId = null) {
+      const sel = document.getElementById('txOrderSelect');
+      sel.innerHTML = appState.orders.map(o =>
+        `<option value="${o.id}" ${(preselectOrderId || walletSelectedOrderId) === o.id ? 'selected' : ''}>#${o.folio} · ${o.clientName}</option>`
+      ).join('');
+      document.getElementById('txDateInput').value = new Date().toISOString().slice(0, 16);
+      document.getElementById('txAmountInput').value = '';
+      document.getElementById('txNoteInput').value = '';
+      document.getElementById('txDescInput').value = '';
+      pendingTxReceiptData = '';
+      document.getElementById('txReceiptPreviewBox').style.display = 'none';
+      setTxType(defaultType);
+      document.getElementById('txModal').classList.add('open');
+    }
+
+    function setTxType(type) {
+      currentTxType = type;
+      document.getElementById('txModalHeaderTitle').textContent =
+        'Trans. · ' + (type === 'ingreso' ? 'Ingreso' : type === 'gasto' ? 'Gasto' : 'Transferencia');
+      document.getElementById('mmTabIngreso').className = 'mm-tab' + (type === 'ingreso' ? ' active-ingreso' : '');
+      document.getElementById('mmTabGasto').className = 'mm-tab' + (type === 'gasto' ? ' active-gasto' : '');
+      document.getElementById('mmTabTransferencia').className = 'mm-tab' + (type === 'transferencia' ? ' active-transferencia' : '');
+    }
+
+    function appendTxTag(tag) {
+      const inp = document.getElementById('txNoteInput');
+      inp.value = (inp.value + ' ' + tag).trim();
+    }
+
+    function handleTxReceiptPreview(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        pendingTxReceiptData = ev.target.result;
+        const box = document.getElementById('txReceiptPreviewBox');
+        box.style.display = 'block';
+        box.innerHTML = `<div style="font-size:11px; color:var(--accent-green); margin-bottom:4px;">✓ Foto de ticket / captura adjuntada</div>
+          <img src="${pendingTxReceiptData}" style="max-height:110px; border-radius:10px; border:1px solid var(--border-strong);" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveTransaction(keepOpen) {
+      const orderId = document.getElementById('txOrderSelect').value;
+      const amount = Number(document.getElementById('txAmountInput').value || 0);
+      if (amount <= 0) {
+        showToast('Ingresa un importe mayor a $0.00');
+        return;
+      }
+      const date = document.getElementById('txDateInput').value || new Date().toISOString().slice(0, 16);
+      const category = document.getElementById('txCategoryInput').value;
+      const account = document.getElementById('txAccountInput').value;
+      const note = document.getElementById('txNoteInput').value.trim();
+      const desc = document.getElementById('txDescInput').value.trim();
+
+      appState.transactions.unshift({
+        id: 'TX-' + Date.now(),
+        orderId,
+        type: currentTxType,
+        date,
+        amount,
+        category,
+        account,
+        note,
+        desc,
+        receiptImg: pendingTxReceiptData
+      });
+
+      const ord = appState.orders.find(o => o.id === orderId);
+      if (ord && currentTxType === 'ingreso') {
+        ord.paidAmount += amount;
+        ord.status = ord.paidAmount >= ord.totalPrice ? 'Liquidado 100%' : 'Anticipo 50% Pagado';
+      }
+
+      if (pendingTxReceiptData && ord) {
+        appState.files.unshift({
+          id: 'FIL-' + Date.now(),
+          orderId,
+          name: `Comprobante_${currentTxType}_${date.slice(0, 10)}.jpg`,
+          type: 'Ticket / Captura Banco',
+          size: 'Imagen Comprobante',
+          date: date.slice(0, 10),
+          url: ord.driveFolderUrl || appState.studioConfig.driveRoot
+        });
+      }
+
+      saveState();
+      renderWorkspace();
+      showToast('Movimiento guardado en expediente #' + (ord ? ord.folio : ''));
+
+      if (keepOpen) {
+        document.getElementById('txAmountInput').value = '';
+        document.getElementById('txNoteInput').value = '';
+        document.getElementById('txDescInput').value = '';
+        pendingTxReceiptData = '';
+        document.getElementById('txReceiptPreviewBox').style.display = 'none';
+      } else {
+        closeModal('txModal');
+      }
+    }
+
+    /* ================= 8. ENTREGABLES SOCIAL + FORMATS (4:3, 3:4, YOUTUBE 16:9) + CLIENT PORTAL ================= */
+    function openOrderInDeliverables(orderId) {
+      socialSelectedOrderId = orderId;
+      navigateTo('entregables');
+    }
+
+    function renderDeliverablesTab() {
+      if (!socialSelectedOrderId) {
+        return `
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <button type="button" class="btn-back-prominent" onclick="navigateTo('cuenta')">← Volver</button>
+              <div style="font-size:16px; font-weight:800;">Entregables &amp; Galerías</div>
+              <div style="width:68px;"></div>
+            </div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-bottom:12px;">
+              Selecciona un cliente/pedido para armar publicaciones (4:3, 3:4, YouTube 16:9, Reels), editar su foto de perfil o abrir su Portal de Cliente aislado:
+            </div>
+            ${appState.orders.map(o => {
+              const count = appState.deliverables.filter(d => d.orderId === o.id).length;
+              return `
+                <div class="card-elevated" style="margin-bottom:10px;">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                    <div style="display:flex; align-items:center; gap:10px; min-width:0; cursor:pointer;" onclick="socialSelectedOrderId='${o.id}'; renderWorkspace();">
+                      <div class="avatar-wrap">
+                        <img src="${o.clientAvatar || DEFAULT_AVATAR_SVG}" alt="${o.clientName}" />
+                      </div>
+                      <div style="min-width:0;">
+                        <div class="mono" style="font-size:11px; color:var(--accent-bone);">#${o.folio} · ${count} publicaciones</div>
+                        <div style="font-size:15px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${o.clientName}</div>
+                        <div style="font-size:12px; color:var(--text-secondary);">${o.status}</div>
+                      </div>
+                    </div>
+                    <button type="button" class="btn-bone" style="padding:8px 12px; font-size:12px;" onclick="socialSelectedOrderId='${o.id}'; renderWorkspace();">Entrar →</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      const o = appState.orders.find(x => x.id === socialSelectedOrderId) || appState.orders[0];
+      const posts = appState.deliverables.filter(d => d.orderId === o.id);
+      const isPaidFull = o.paidAmount >= o.totalPrice;
+
+      return `
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <button type="button" class="btn-back-prominent" onclick="socialSelectedOrderId=null; renderWorkspace();">← Todos los Clientes</button>
+            <button type="button" class="btn-blue" onclick="enterIsolatedClientPortal('${o.id}')">👁 Ver Portal de Cliente (Aislado)</button>
+          </div>
+
+          <!-- CLIENT HEADER WITH EDITABLE PROFILE PHOTO (ONLY STUDIO CAN EDIT) -->
+          <div class="card-elevated" style="margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="avatar-wrap" style="width:58px; height:58px; min-width:58px; cursor:pointer;" onclick="triggerEditClientAvatar('${o.id}')" title="Toca para editar foto de perfil del cliente">
+                <img src="${o.clientAvatar || DEFAULT_AVATAR_SVG}" alt="${o.clientName}" />
+                <span class="avatar-edit-badge">✎</span>
+              </div>
+              <div>
+                <div class="mono" style="font-size:11px; color:var(--accent-bone);">#${o.folio} · ${isPaidFull ? '100% Liquidado' : 'Pendiente Saldo'}</div>
+                <div style="font-size:17px; font-weight:800;">${o.clientName}</div>
+                <button type="button" style="background:none; border:none; padding:0; color:#60A5FA; font-size:12px; font-weight:700; cursor:pointer; margin-top:2px;" onclick="triggerEditClientAvatar('${o.id}')">
+                  📷 Editar foto de perfil del cliente
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- COMPOSER: ARMAR PUBLICACIÓN (4:3, 3:4, YOUTUBE 16:9 + REAL PHOTO/DOC UPLOAD) -->
+          <div class="card-elevated" style="margin-bottom:16px;">
+            <div style="font-size:14px; font-weight:800; margin-bottom:10px;">+ Armar Publicación de Entrega</div>
+            <div class="stack-grid-2" style="margin-bottom:10px;">
+              <div>
+                <label class="field-label">Tipo de Publicación</label>
+                <select id="pubKindSel" class="input-field">
+                  <option value="Carrusel">Carrusel</option>
+                  <option value="Video / Reel">Video / Reel</option>
+                  <option value="Fotografía Individual">Fotografía Individual</option>
+                  <option value="Paquete Alta Resolución">Paquete Alta Resolución</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Formato / Relación de Aspecto</label>
+                <select id="pubRatioSel" class="input-field">
+                  <option value="4:3|4:3 Clásico (Foto/Video)">4:3 Clásico (Foto y Video)</option>
+                  <option value="3:4|3:4 Retrato Cámara">3:4 Retrato Cámara</option>
+                  <option value="16:9|YouTube (16:9 HD/4K)">YouTube (16:9 HD/4K)</option>
+                  <option value="4:5|4:5 Instagram Feed">4:5 Instagram Feed</option>
+                  <option value="9:16|9:16 Reel / TikTok">9:16 Reel / TikTok</option>
+                  <option value="1:1|1:1 Cuadrado">1:1 Cuadrado</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <label class="field-label">Título de la Entrega</label>
+              <input type="text" id="pubTitleInp" class="input-field" placeholder="Ej. Selección Oficial 4:3 — Sesión 1 Condesa" />
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <label class="field-label">Descripción / Dirección Visual</label>
+              <textarea id="pubCaptionInp" rows="2" class="input-field" placeholder="Notas de colorización, formato y resolución..."></textarea>
+            </div>
+
+            <div class="stack-grid-2" style="margin-bottom:10px;">
+              <label class="btn-ghost" style="cursor:pointer;">
+                🖼️ Subir desde Fotos / Galería
+                <input type="file" id="pubPhotosInput" accept="image/*,video/*" multiple style="display:none" onchange="handleDeliverableFilesSelected(this, 'fotos')" />
+              </label>
+              <label class="btn-ghost" style="cursor:pointer;">
+                📄 Subir como Documento / ZIP
+                <input type="file" id="pubDocsInput" accept=".pdf,.zip,.rar,.jpg,.png,.mp4,.mov" multiple style="display:none" onchange="handleDeliverableFilesSelected(this, 'documento')" />
+              </label>
+            </div>
+            <div id="pubSelectedFilesStatus" style="font-size:12px; color:var(--accent-green); margin-bottom:10px;"></div>
+
+            <button type="button" class="btn-bone" style="width:100%;" onclick="publishDeliverable('${o.id}')">Publicar en Perfil del Cliente y Vincular a Archivos</button>
+          </div>
+
+          <!-- PUBLISHED DELIVERABLES FEED -->
+          ${posts.map(p => renderDeliverableCardHTML(p, isPaidFull, true)).join('')}
+        </div>
+      `;
+    }
+
+    let stagedMediaItems = [];
+    function handleDeliverableFilesSelected(input, sourceLabel) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      stagedMediaItems = [];
+      let loaded = 0;
+      files.forEach(file => {
+        const isImg = file.type.startsWith('image/');
+        const isVid = file.type.startsWith('video/');
+        if (isImg || isVid) {
+          const reader = new FileReader();
+          reader.onload = ev => {
+            stagedMediaItems.push({ name: file.name, type: isVid ? 'video' : 'image', url: ev.target.result });
+            loaded++;
+            if (loaded === files.length) {
+              document.getElementById('pubSelectedFilesStatus').textContent = `✓ ${files.length} archivo(s) listos desde ${sourceLabel}`;
+            }
+          };
+          reader.readAsDataURL(file);
+        } else {
+          stagedMediaItems.push({ name: file.name, type: 'doc', url: '' });
+          loaded++;
+          if (loaded === files.length) {
+            document.getElementById('pubSelectedFilesStatus').textContent = `✓ ${files.length} documento(s) listos desde ${sourceLabel}`;
+          }
+        }
+      });
+    }
+
+    function publishDeliverable(orderId) {
+      const title = document.getElementById('pubTitleInp').value.trim();
+      if (!title) {
+        showToast('Escribe un título para la publicación.');
+        return;
+      }
+      const kind = document.getElementById('pubKindSel').value;
+      const [ratio, ratioLabel] = document.getElementById('pubRatioSel').value.split('|');
+      const caption = document.getElementById('pubCaptionInp').value.trim() || 'Entregable editado en alta resolución.';
+      const countText = stagedMediaItems.length
+        ? `${stagedMediaItems.length} archivo(s) adjuntos · Alta Resolución`
+        : 'Galería digital · Alta Resolución';
+
+      appState.deliverables.unshift({
+        id: 'DEL-' + Date.now(),
+        orderId,
+        kind,
+        ratio,
+        ratioLabel,
+        title,
+        caption,
+        countText,
+        liked: false,
+        saved: false,
+        createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        mediaItems: stagedMediaItems.slice(0, 6)
+      });
+
+      appState.files.unshift({
+        id: 'FIL-' + Date.now(),
+        orderId,
+        name: `${title.replace(/\s+/g, '_')}_${ratio.replace(':', 'x')}.zip`,
+        type: 'Publicación Entregable',
+        size: stagedMediaItems.length ? stagedMediaItems.length + ' archivos' : 'Alta Resolución',
+        date: new Date().toISOString().slice(0, 10),
+        url: appState.studioConfig.driveRoot
+      });
+
+      stagedMediaItems = [];
+      saveState();
+      renderWorkspace();
+      showToast('Publicación creada y vinculada a la carpeta del cliente.');
+    }
+
+    function renderDeliverableCardHTML(p, isPaidFull, isStudioMode) {
+      const firstMedia = p.mediaItems && p.mediaItems[0];
+      return `
+        <div class="social-post-card">
+          <div class="social-post-top">
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <span class="pill-tag">${p.kind}</span>
+              <span class="pill-tag">${p.ratioLabel}</span>
+            </div>
+            <span class="mono" style="font-size:11px; color:var(--text-secondary);">${p.createdAt || ''}</span>
+          </div>
+
+          <div class="social-media-preview" style="min-height:170px; padding:16px; flex-direction:column; text-align:center;">
+            ${firstMedia && firstMedia.type === 'image' ? `
+              <img src="${firstMedia.url}" alt="${p.title}" style="border-radius:12px; margin-bottom:10px;" />
+            ` : firstMedia && firstMedia.type === 'video' ? `
+              <video src="${firstMedia.url}" controls style="border-radius:12px; margin-bottom:10px;"></video>
+            ` : `
+              <div style="width:44px; height:44px; border-radius:50%; border:2px solid var(--accent-bone); display:flex; align-items:center; justify-content:center; margin-bottom:10px; color:var(--accent-bone);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="14.31" y1="8" x2="20.05" y2="17.94"/><line x1="9.69" y1="8" x2="21.17" y2="8"/><line x1="7.38" y1="12" x2="13.12" y2="2.06"/></svg>
+              </div>
+            `}
+            <div style="font-size:15px; font-weight:800;">${p.title}</div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">${p.countText}</div>
+          </div>
+
+          <div style="padding:12px 14px; font-size:13px; color:var(--text-secondary); line-height:1.45;">
+            ${p.caption}
+          </div>
+
+          <div class="social-actions-bar">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn-ghost" style="padding:7px 11px; font-size:12px; ${p.liked ? 'border-color:var(--accent-red); color:var(--accent-red);' : ''}" onclick="toggleDeliverableLike('${p.id}')">
+                ${p.liked ? '❤️ Like' : '🤍 Like'}
+              </button>
+              <button type="button" class="btn-ghost" style="padding:7px 11px; font-size:12px; ${p.saved ? 'border-color:var(--accent-bone); color:var(--accent-bone);' : ''}" onclick="toggleDeliverableSave('${p.id}')">
+                ${p.saved ? '🔖 Guardado' : '📑 Guardar'}
+              </button>
+              <button type="button" class="${isPaidFull ? 'btn-bone' : 'btn-ghost'}" style="padding:7px 11px; font-size:12px;" onclick="downloadDeliverableHighRes('${p.id}', ${isPaidFull})">
+                ${isPaidFull ? '⬇ Descargar Alta Calidad' : '🔒 Liquidar 100% para Descargar'}
+              </button>
+            </div>
+            ${isStudioMode ? `
+              <button type="button" class="btn-ghost" style="padding:7px 10px; font-size:12px; color:var(--accent-red);" onclick="deleteDeliverable('${p.id}')">🗑</button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleDeliverableLike(delId) {
+      const d = appState.deliverables.find(x => x.id === delId);
+      if (d) {
+        d.liked = !d.liked;
+        saveState();
+        renderWorkspace();
+      }
+    }
+
+    function toggleDeliverableSave(delId) {
+      const d = appState.deliverables.find(x => x.id === delId);
+      if (d) {
+        d.saved = !d.saved;
+        saveState();
+        renderWorkspace();
+        showToast(d.saved ? 'Guardado en favoritos de la galería.' : 'Quitado de guardados.');
+      }
+    }
+
+    function downloadDeliverableHighRes(delId, isPaidFull) {
+      if (!isPaidFull) {
+        showToast('Descarga en alta calidad bloqueada hasta liquidar el 100% del servicio.');
+        return;
+      }
+      const d = appState.deliverables.find(x => x.id === delId);
+      if (!d) return;
+      const first = d.mediaItems && d.mediaItems[0];
+      if (first && first.url) {
+        const a = document.createElement('a');
+        a.href = first.url;
+        a.download = first.name || (d.title + '.jpg');
+        a.click();
+        showToast('Descargando archivo original en máxima calidad...');
+      } else {
+        window.open(appState.studioConfig.driveRoot, '_blank');
+        showToast('Abriendo paquete original en alta resolución (Google Drive)...');
+      }
+    }
+
+    function deleteDeliverable(delId) {
+      appState.deliverables = appState.deliverables.filter(x => x.id !== delId);
+      saveState();
+      renderWorkspace();
+    }
+
+    /* ================= ISOLATED CLIENT PORTAL (CLIENT CANNOT EDIT PHOTO OR SEE STUDIO DATA) ================= */
+    function enterIsolatedClientPortal(orderId) {
+      isolatedClientOrderId = orderId;
+      renderWorkspace();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitIsolatedClientPortal() {
+      isolatedClientOrderId = null;
+      renderWorkspace();
+    }
+
+    function renderIsolatedClientPortal(orderId) {
+      const o = appState.orders.find(x => x.id === orderId) || appState.orders[0];
+      const posts = appState.deliverables.filter(d => d.orderId === o.id);
+      const isPaidFull = o.paidAmount >= o.totalPrice;
+
+      return `
+        <div class="card" style="border-color:var(--border-strong);">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border-subtle);">
+            <div>
+              <div style="font-size:11px; font-weight:800; color:var(--accent-bone);">PORTAL PRIVADO DE ENTREGA · MARIOA GALLETA</div>
+              <div style="font-size:12px; color:var(--text-secondary);">Folio #${o.folio}</div>
+            </div>
+            <button type="button" class="btn-back-prominent" onclick="exitIsolatedClientPortal()">← Volver al Estudio</button>
+          </div>
+
+          <!-- READ-ONLY CLIENT PROFILE HEADER -->
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+            <div class="avatar-wrap" style="width:60px; height:60px; min-width:60px;">
+              <img src="${o.clientAvatar || DEFAULT_AVATAR_SVG}" alt="${o.clientName}" />
+            </div>
+            <div>
+              <div style="font-size:18px; font-weight:800;">${o.clientName}</div>
+              <div style="font-size:12px; color:var(--text-secondary);">${o.packageName}</div>
+              <span class="pill-tag" style="margin-top:6px; color:${isPaidFull ? 'var(--accent-green)' : 'var(--accent-yellow)'};">
+                ${isPaidFull ? '✓ Liquidado 100% · Descargas Habilitadas' : 'Anticipo 50% · Liquida para descargar en Alta Calidad'}
+              </span>
+            </div>
+          </div>
+
+          ${posts.map(p => renderDeliverableCardHTML(p, isPaidFull, false)).join('')}
+        </div>
+      `;
+    }
+
+    /* ================= 9. CLÁUSULAS SEMAPHORE VIEW (39 CLAUSES) ================= */
+    function renderClausesTab() {
+      const filtered = clauseFilter === 'all' ? ALL_CLAUSES : ALL_CLAUSES.filter(c => c.sem === clauseFilter);
+      const cVerde = ALL_CLAUSES.filter(c => c.sem === 'verde').length;
+      const cAmarillo = ALL_CLAUSES.filter(c => c.sem === 'amarillo').length;
+      const cRojo = ALL_CLAUSES.filter(c => c.sem === 'rojo').length;
+
+      return `
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <button type="button" class="btn-back-prominent" onclick="navigateTo('cuenta')">← Volver</button>
+            <div style="font-size:16px; font-weight:800;">Cláusulas Oficiales (39)</div>
+            <div style="width:68px;"></div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
+            <button type="button" class="pill-tag" style="cursor:pointer; ${clauseFilter === 'all' ? 'background:var(--accent-bone); color:var(--accent-bone-text);' : ''}" onclick="clauseFilter='all'; renderWorkspace();">Todas (39)</button>
+            <button type="button" class="pill-tag" style="cursor:pointer; border-color:var(--accent-green); color:var(--accent-green);" onclick="clauseFilter='verde'; renderWorkspace();">🟢 Te Protegen (${cVerde})</button>
+            <button type="button" class="pill-tag" style="cursor:pointer; border-color:var(--accent-yellow); color:var(--accent-yellow);" onclick="clauseFilter='amarillo'; renderWorkspace();">🟡 Ambos (${cAmarillo})</button>
+            <button type="button" class="pill-tag" style="cursor:pointer; border-color:var(--accent-red); color:var(--accent-red);" onclick="clauseFilter='rojo'; renderWorkspace();">🔴 Cliente (${cRojo})</button>
+          </div>
+
+          ${filtered.map(c => `
+            <div class="clause-card ${c.sem}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                <div style="font-size:13px; font-weight:800;">${c.num}. ${c.title}</div>
+                <span class="pill-tag" style="font-size:10px;">
+                  ${c.sem === 'verde' ? '🟢 Estudio' : c.sem === 'amarillo' ? '🟡 Mutua' : '🔴 Cliente'}
+                </span>
+              </div>
+              <div style="font-size:12px; color:var(--text-secondary); line-height:1.5;">${c.text}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* ================= SURVEY, BREAKDOWN & SEARCH MODALS ================= */
+    function copyIntakeSurveyWA() {
+      const txt = `Hola, gracias por escribir a *MARIOA GALLETA — Fotógrafo & Filmmaker*. Para armarte tu cotización personalizada, compárteme por favor:\n\n` +
+        `1. Tipo de proyecto (Retrato, Negocio/Local o Evento Social)\n` +
+        `2. Fecha y horario aproximado\n` +
+        `3. Zona o locación (CDMX / Estado de México)\n` +
+        `4. ¿Requieres fotografía, video o paquete completo?`;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      showToast('Encuesta copiada al portapapeles para WhatsApp.');
+    }
+
+    function openIntakeSurveyModal() {
+      const modal = document.getElementById('genericModalContent');
+      modal.innerHTML = `
+        <div class="modal-header">
+          <button type="button" class="btn-back-prominent" onclick="closeModal('genericModal')">← Volver</button>
+          <div style="font-size:15px; font-weight:800;">Encuesta Rápida de Cliente</div>
+          <div style="width:68px;"></div>
+        </div>
+        <div style="display:grid; gap:10px;">
+          <input type="text" id="svName" class="input-field" placeholder="Nombre del cliente" />
+          <input type="tel" id="svPhone" class="input-field" placeholder="WhatsApp (+52...)" />
+          <select id="svType" class="input-field">
+            <option value="Retratos">Retratos</option>
+            <option value="Negocios">Negocios / Locales</option>
+            <option value="Eventos">Eventos Sociales</option>
+          </select>
+          <input type="text" id="svLoc" class="input-field" placeholder="Locación / Alcaldía" />
+          <button type="button" class="btn-bone" onclick="saveSurveyAsOrder()">Guardar y Crear Pedido</button>
+        </div>
+      `;
+      document.getElementById('genericModal').classList.add('open');
+    }
+
+    function saveSurveyAsOrder() {
+      const name = document.getElementById('svName').value.trim() || 'Prospecto Nuevo';
+      const cat = document.getElementById('svType').value;
+      const loc = document.getElementById('svLoc').value.trim() || 'CDMX';
+      const folio = String(appState.nextFolioSeq++);
+      appState.orders.unshift({
+        id: 'ORD-' + Date.now(),
+        folio,
+        clientName: name,
+        clientPhone: document.getElementById('svPhone').value.trim() || '+52 55 0000 0000',
+        clientAvatar: DEFAULT_AVATAR_SVG,
+        category: cat,
+        packageName: 'Propuesta Personalizada (' + cat + ')',
+        eventDate: '2026-12-22T14:00',
+        location: loc,
+        mapsUrl: 'https://maps.google.com/?q=' + encodeURIComponent(loc),
+        totalPrice: 1800,
+        paidAmount: 0,
+        estimatedCost: 360,
+        status: 'Encuesta Recibida',
+        driveFolderUrl: appState.studioConfig.driveRoot,
+        notes: 'Creado desde encuesta rápida.'
+      });
+      saveState();
+      closeModal('genericModal');
+      navigateTo('pedidos');
+      showToast('Prospecto convertido a Pedido #' + folio);
+    }
+
+    function showFinanceBreakdown(mode) {
+      const fin = computeFinances();
+      const modal = document.getElementById('genericModalContent');
+      modal.innerHTML = `
+        <div class="modal-header">
+          <button type="button" class="btn-back-prominent" onclick="closeModal('genericModal')">← Volver</button>
+          <div style="font-size:15px; font-weight:800;">Desglose Fiscal &amp; Real</div>
+          <div style="width:68px;"></div>
+        </div>
+        <div style="display:grid; gap:8px; font-size:13px;">
+          <div class="card-elevated">Total Cobrado (IVA incl.): <strong class="mono">${money(fin.totalCollected)}</strong></div>
+          <div class="card-elevated">Ingreso Base (sin IVA): <strong class="mono">${money(fin.baseNoIva)}</strong></div>
+          <div class="card-elevated">IVA 16% Reservado SAT: <strong class="mono" style="color:var(--accent-yellow);">${money(fin.ivaReserved)}</strong></div>
+          <div class="card-elevated">ISR Proyectado (~1.5%): <strong class="mono">${money(fin.isrReserved)}</strong></div>
+          <div class="card-elevated">Apartado Equipo (${appState.studioConfig.fundPercent}%): <strong class="mono">${money(fin.fundReserved)}</strong></div>
+          <div class="card-elevated">Gastos Operativos Reales: <strong class="mono" style="color:var(--accent-red);">-${money(fin.totalExpenses)}</strong></div>
+          <div class="card-elevated" style="border-color:var(--accent-green);">Ganancia Sola Mía (Libre Neta): <strong class="mono" style="color:var(--accent-green); font-size:16px;">${money(fin.netFreeProfit)}</strong></div>
+          <button type="button" class="btn-bone" onclick="closeModal('genericModal'); navigateTo('cartera');">Ir a Cartera por Pedido →</button>
+        </div>
+      `;
+      document.getElementById('genericModal').classList.add('open');
+    }
+
+    function openGlobalSearch() {
+      const modal = document.getElementById('genericModalContent');
+      modal.innerHTML = `
+        <div class="modal-header">
+          <button type="button" class="btn-back-prominent" onclick="closeModal('genericModal')">← Volver</button>
+          <div style="font-size:15px; font-weight:800;">Buscador Global</div>
+          <div style="width:68px;"></div>
+        </div>
+        <input type="text" id="globalSearchInp" class="input-field" placeholder="Busca cliente, folio de 10 dígitos, cláusula..." oninput="runGlobalSearch()" />
+        <div id="globalSearchResults" style="margin-top:12px; display:grid; gap:8px;"></div>
+      `;
+      document.getElementById('genericModal').classList.add('open');
+      setTimeout(() => document.getElementById('globalSearchInp').focus(), 80);
+    }
+
+    function runGlobalSearch() {
+      const q = document.getElementById('globalSearchInp').value.trim().toLowerCase();
+      const box = document.getElementById('globalSearchResults');
+      if (!q) { box.innerHTML = ''; return; }
+      const matchedOrders = appState.orders.filter(o =>
+        o.clientName.toLowerCase().includes(q) || o.folio.includes(q) || o.packageName.toLowerCase().includes(q)
+      );
+      box.innerHTML = matchedOrders.map(o => `
+        <div class="card-elevated" style="cursor:pointer;" onclick="closeModal('genericModal'); openOrderInWallet('${o.id}');">
+          <div class="mono" style="font-size:11px; color:var(--accent-bone);">#${o.folio}</div>
+          <div style="font-size:14px; font-weight:800;">${o.clientName}</div>
+          <div style="font-size:12px; color:var(--text-secondary);">${o.packageName}</div>
+        </div>
+      `).join('') || '<div style="font-size:12px; color:var(--text-secondary);">Sin coincidencias.</div>';
+    }
+
+    function renderAll() {
+      updateCdmxClock();
+      applyStatusIndicator();
+      populateAuthUsers();
+      renderWorkspace();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
